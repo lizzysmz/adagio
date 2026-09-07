@@ -22,7 +22,7 @@ record_scales_name_input = tk.StringVar()
 new_record = None
 save_confirmation_label = tk.Label(root, text="")
 record_error_label = tk.Label(root, text="")
-record_date_error_label = tk.Label(root, text="")
+save_date_error_label = tk.Label(root, text="")
 
 ### Functions ###
 # Scales function to hide and unhide additional label & field
@@ -164,15 +164,15 @@ def search_command():
     global table_values
     # Deleting rows from past searches
     if table_values!=[]:
-        for row_data in table_values:
-            for data in row_data:
-                data.grid_remove()
-
+        for dict_data in table_values:
+            for key, value in dict_data.items():
+                if "label" in key:
+                    value.grid_remove()
         table_values=[]
 
     # Displaying data for new search
     row=1
-    with open("practice_data.json", "r") as practice_data_file:
+    with (open("practice_data.json", "r") as practice_data_file):
         if practice_data_file.read() != "":
             practice_data_file.seek(0)
             practice_data_python=json.load(practice_data_file)
@@ -199,8 +199,36 @@ def search_command():
                     time_practiced = data["Duration"]
                     time_practiced_label = tk.Label(table_frame, text=time_practiced)
                     time_practiced_label.grid(row=row, column=6, padx=7, pady=7)
-                    table_values.append([date_label, composer_label, piece_label, scales_label, scales_practiced_label, sight_reading_label, time_practiced_label])
+
+                    table_values.append({
+                        "Date": date,
+                        "Date label":date_label,
+                        "Composer": composer,
+                        "Composer label":composer_label,
+                        "Piece": piece,
+                        "Piece label":piece_label,
+                        "Scales": scales,
+                        "Scales label":scales_label,
+                        "Scales practiced":scales_practiced,
+                        "Scales practiced label":scales_practiced_label,
+                        "Sight reading":sight_reading,
+                        "Sight reading label":sight_reading_label,
+                        "Time practiced": int(time_practiced),
+                        "Time practiced label":time_practiced_label
+                    })
                     row = row+1
+            if row>1:
+                total_time_label = tk.Label(table_frame, text="Total time:", font="bold")
+                total_time_label.grid(row=row+1, column=5, padx=7, pady=7)
+                time_practiced_list = []
+                for row_data in table_values:
+                    time_practiced = row_data["Time practiced"]
+                    time_practiced_list.append(time_practiced)
+                time_practiced_total=sum(time_practiced_list)
+                total_time_value_label = tk.Label(table_frame, text=time_practiced_total)
+                total_time_value_label.grid(row=row+1, column=6, padx=7, pady=7)
+                table_values.append({"Total time label": total_time_label, "Total time value label: total_time_value_label": total_time_value_label})
+
 
 
 # Clearing the confirmation message once the user changes input
@@ -705,4 +733,5 @@ test_data=[
 
 
 root.mainloop()
+
 
