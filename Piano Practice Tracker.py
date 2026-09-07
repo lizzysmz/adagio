@@ -1,6 +1,3 @@
-# v2.6 - grid_remove labels in table from past search
-# v2.6 - connect to real data (JSON)
-
 import tkinter as tk
 
 root = tk.Tk()
@@ -10,7 +7,7 @@ root.title("Practice Partner")
 # Load past data into practice_data list
 import json
 
-with open("practice_data_v2.6.json", "r") as practice_data_file:
+with open("practice_data.json", "r") as practice_data_file:
     if practice_data_file.read() != "":
         practice_data_file.seek(0)
         practice_data=json.load(practice_data_file)
@@ -25,6 +22,7 @@ record_scales_name_input = tk.StringVar()
 new_record = None
 save_confirmation_label = tk.Label(root, text="")
 record_error_label = tk.Label(root, text="")
+record_date_error_label = tk.Label(root, text="")
 
 ### Functions ###
 # Scales function to hide and unhide additional label & field
@@ -81,65 +79,78 @@ def save_command():
     global new_record
     global record_date_input
     global save_confirmation_label
+    global save_date_error_label
 
-    # Validation - checks if new record != empty
-    if (record_date_input.get() != ""
-        or record_time_input.get() != ""
-        or record_piece_input.get() != ""
-        or record_composer_input.get() != ""
-        or record_scales_name_input.get() != ""
-        or record_scales_yes.get() != 0
-        or record_sight_reading_yes.get() != 0):
-            # if fields != empty then saves in JSON
-            if record_scales_yes.get() == 1:
-                new_record = {"Date": record_date_input.get(),
-                              "Duration": record_time_input.get(),
-                              "Piece": record_piece_input.get(),
-                              "Composer": record_composer_input.get(),
-                              "Scales": record_scales_yes.get(),
-                              "Scales practiced": record_scales_name_input.get(),
-                              "Sight reading": record_sight_reading_yes.get()}
-            else:
-                new_record = {"Date": record_date_input.get(),
-                              "Duration": record_time_input.get(),
-                              "Piece": record_piece_input.get(),
-                              "Composer": record_composer_input.get(),
-                              "Scales": record_scales_yes.get(),
-                              "Scales practiced": "N/A",
-                              "Sight reading": record_sight_reading_yes.get()}
-            practice_data.append(new_record)
-            with open("practice_data_v2.6.json", "w") as new_practice_data_file:
-                json.dump(practice_data, new_practice_data_file)
+    if record_date_input.get() == "":
+        # Displays error message if no date input
+        save_date_error_label = tk.Label(
+            new_record_frame,
+            text="Please enter the date of the practice session",
+            font=("Arial", 15, "italic"),
+            bg="white",
+            fg="black"
+        )
+        save_date_error_label.grid(
+            row=6,
+            column=1,
+            columnspan=3,
+            padx=7,
+            pady=7,
+        )
+    if record_date_input.get() != "":
+        # Save record
+        if record_scales_yes.get() == 1:
+            new_record = {"Date": record_date_input.get(),
+                "Duration": record_time_input.get(),
+                "Piece": record_piece_input.get(),
+                "Composer": record_composer_input.get(),
+                "Scales": record_scales_yes.get(),
+                "Scales practiced": record_scales_name_input.get(),
+                "Sight reading": record_sight_reading_yes.get()}
+        else:
+            new_record = {"Date": record_date_input.get(),
+                "Duration": record_time_input.get(),
+                "Piece": record_piece_input.get(),
+                "Composer": record_composer_input.get(),
+                "Scales": record_scales_yes.get(),
+                "Scales practiced": "N/A",
+                "Sight reading": record_sight_reading_yes.get()}
+        practice_data.append(new_record)
+        with open("practice_data.json", "w") as new_practice_data_file:
+            json.dump(practice_data, new_practice_data_file)
 
-            # Clears fields after save
-            record_date_input.set("")
-            record_time_input.set("")
-            record_piece_input.set("")
-            record_composer_input.set("")
-            if record_scales_yes.get() == 1:
-                record_scales_name_label.grid_remove()
-                record_scales_name_entry.grid_remove()
-            record_scales_yes.set(0)
-            record_sight_reading_yes.set(0)
+        # Clears fields after save
+        record_date_input.set("")
+        record_time_input.set("")
+        record_piece_input.set("")
+        record_composer_input.set("")
+        if record_scales_yes.get() == 1:
+            record_scales_name_input.set("")
+            record_scales_name_label.grid_remove()
+            record_scales_name_entry.grid_remove()
+        record_scales_yes.set(0)
+        record_sight_reading_yes.set(0)
 
-            application_state = "Record saved"
+        application_state = "Record saved"
 
-            # Displays confirmation message
-            save_confirmation_label = tk.Label(
-                new_record_frame,
-                text="Practice session saved!",
-                font=("Arial", 15, "italic"),
-                bg="white",
-                fg="black"
-            )
-            save_confirmation_label.grid(
-                row=6,
-                column=2,
-                columnspan=2,
-                padx=7,
-                pady=7,
-                sticky=tk.W
-            )
+        # Displays confirmation message
+        save_confirmation_label = tk.Label(
+            new_record_frame,
+            text="Practice session saved!",
+            font=("Arial", 15, "italic"),
+            bg="white",
+            fg="black"
+        )
+        save_confirmation_label.grid(
+            row=6,
+            column=2,
+            columnspan=2,
+            padx=7,
+            pady=7,
+            sticky=tk.W
+        )
+
+
 
     # If fields are empty, does not save and removes any past save confirmation messages
     else:
@@ -161,7 +172,7 @@ def search_command():
 
     # Displaying data for new search
     row=1
-    with open("practice_data_v2.6.json", "r") as practice_data_file:
+    with open("practice_data.json", "r") as practice_data_file:
         if practice_data_file.read() != "":
             practice_data_file.seek(0)
             practice_data_python=json.load(practice_data_file)
@@ -193,7 +204,7 @@ def search_command():
 
 
 # Clearing the confirmation message once the user changes input
-def save_confirmation_clear_command(variable_name, index, operation):
+def save_messages_clear_command(variable_name, index, operation):
     global application_state
 
     if (record_date_input.get() != ""
@@ -207,6 +218,8 @@ def save_confirmation_clear_command(variable_name, index, operation):
 
     if application_state == "New record":
         save_confirmation_label.grid_remove()
+        save_date_error_label.grid_remove()
+
 
 ### Configuration ###
 
@@ -277,7 +290,7 @@ record_date_label.grid(
     sticky=tk.W
 )
 record_date_input = tk.StringVar()
-record_date_input.trace_add("write", save_confirmation_clear_command)
+record_date_input.trace_add("write", save_messages_clear_command)
 record_date_entry = tk.Entry(
     new_record_frame,
     textvariable = record_date_input,
@@ -311,7 +324,7 @@ record_time_label.grid(
     sticky=tk.W
 )
 record_time_input = tk.StringVar()
-record_time_input.trace_add("write", save_confirmation_clear_command)
+record_time_input.trace_add("write", save_messages_clear_command)
 record_time_entry = tk.Entry(
     new_record_frame,
     textvariable = record_time_input,
@@ -345,7 +358,7 @@ record_piece_label.grid(
     sticky=tk.W
 )
 record_piece_input = tk.StringVar()
-record_piece_input.trace_add("write", save_confirmation_clear_command)
+record_piece_input.trace_add("write", save_messages_clear_command)
 record_piece_entry = tk.Entry(
     new_record_frame,
     textvariable = record_piece_input,
@@ -379,7 +392,7 @@ record_composer_label.grid(
     sticky=tk.W
 )
 record_composer_input = tk.StringVar()
-record_composer_input.trace_add("write", save_confirmation_clear_command)
+record_composer_input.trace_add("write", save_messages_clear_command)
 record_composer_entry = tk.Entry(
     new_record_frame,
     textvariable = record_composer_input,
@@ -413,8 +426,8 @@ record_scales_label.grid(
     sticky=tk.W
 )
 record_scales_yes = tk.IntVar()
-record_scales_yes.trace_add("write", save_confirmation_clear_command)
-record_scales_name_input.trace_add("write", save_confirmation_clear_command)
+record_scales_yes.trace_add("write", save_messages_clear_command)
+record_scales_name_input.trace_add("write", save_messages_clear_command)
 record_scales_checkbox = tk.Checkbutton(
     new_record_frame,
     variable= record_scales_yes,
@@ -444,7 +457,7 @@ record_sight_reading_label.grid(
     sticky=tk.W
 )
 record_sight_reading_yes = tk.IntVar()
-record_sight_reading_yes.trace_add("write", save_confirmation_clear_command)
+record_sight_reading_yes.trace_add("write", save_messages_clear_command)
 record_sight_reading_checkbox = tk.Checkbutton(
     new_record_frame,
     variable = record_sight_reading_yes,
@@ -692,6 +705,4 @@ test_data=[
 
 
 root.mainloop()
-
-print(practice_data)
 
