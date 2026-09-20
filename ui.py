@@ -1,5 +1,3 @@
-from tkinter import StringVar
-
 import customtkinter as ctk
 from customtkinter import CTkCheckBox
 
@@ -8,8 +6,7 @@ root.title("Adagio")
 root.geometry("1080x588")
 ctk.set_appearance_mode("light")
 root.config(bg="white")
-
-
+page_status="Home"
 
 class AppUI:
     def __init__(self, window):
@@ -40,6 +37,7 @@ class AppUI:
         # Sidebar UI
         self.side_bar=SideBarUI(self.frame_side_bar)
 
+
         # New practice page UI
         self.new_practice_page=NewPracticePageUI(self.frame_main_screen)
 
@@ -67,10 +65,13 @@ class SideBarUI:
             bg_color="white")
         self.menu_label.grid(row=1, column=0, padx=20, pady=6, sticky="w")
 
+
+
         # Menu buttons
         self.home_button = MenuButton(self.frame_side_menu, "Home", 2)
         self.new_practice_button = MenuButton(self.frame_side_menu, "New Practice", 3)
-        self.new_practice_button = MenuButton(self.frame_side_menu, "Past Practices", 4)
+        self.past_practice_button = MenuButton(self.frame_side_menu, "Past Practices", 4)
+
 
 
 
@@ -101,30 +102,56 @@ class NewPracticePageUI:
         # Practice form UI
         self.date_label = FieldLabel(self.frame_new_practice, "Date:", 1, 1)
         self.date_entry = EntryField(self.frame_new_practice, 1, 2)
-        self.composer_label = FieldLabel(self.frame_new_practice, "Composer:", 2, 1)
-        self.composer_entry = EntryField(self.frame_new_practice, 2, 2)
-        self.scales_label = FieldLabel(self.frame_new_practice, "Scales:", 3, 1)
-        self.scales_checkbox = CheckBoxField(self.frame_new_practice, 3, 2)
-        self.sight_reading_label = FieldLabel(self.frame_new_practice, "Sight Reading:", 4, 1)
-        self.sight_reading_checkbox = CheckBoxField(self.frame_new_practice, 4, 2)
-
         self.practice_time_label = FieldLabel(self.frame_new_practice, "Practice Time:", 1, 3)
         self.practice_time_entry = EntryField(self.frame_new_practice, 1, 4, width=100)
-        self.practice_time_entry.input= ctk.IntVar()
-        self.mins_label = FieldLabel(self.frame_new_practice, "mins", 1, 4, sticky="e")
+        self.practice_time_entry.input = ctk.IntVar()
+        self.composer_label = FieldLabel(self.frame_new_practice, "Composer:", 2, 1)
+        self.composer_entry = EntryField(self.frame_new_practice, 2, 2)
         self.piece_label = FieldLabel(self.frame_new_practice, "Piece:", 2, 3)
         self.piece_entry = EntryField(self.frame_new_practice, 2, 4)
-        self.scales_practiced_label = FieldLabel(self.frame_new_practice, "Scales Practiced:", 3, 3, padx=(15,0))
-        self.scales_practiced_entry = EntryField(self.frame_new_practice, 3, 4)
+        self.scales_label = FieldLabel(self.frame_new_practice, "Scales:", 3, 1)
+        self.scales_checkbox = CheckBoxField(self.frame_new_practice, row=3, column=2, command=self.scales_yes_command)
+        self.sight_reading_label = FieldLabel(self.frame_new_practice, "Sight Reading:", 4, 1)
+        self.sight_reading_checkbox = CheckBoxField(self.frame_new_practice, 4, 2)
+        self.mins_label  = FieldLabel(self.frame_new_practice, "mins", 1, 4, sticky="e")
+        self.scales_practiced_label = None
+        self.scales_practiced_entry = None
 
         self.save_button = SaveButton(self.frame_new_practice, 4, 4, pady=(30,0))
 
-# Custom widget classes
+    # Linking logic to UI
+
+    def scales_yes_command(self):
+        if self.scales_checkbox.input.get() == 1:
+            self.scales_practiced_label = FieldLabel(self.frame_new_practice, "Scales Practiced:", 3, 3, padx=(15, 0))
+            self.scales_practiced_entry = EntryField(self.frame_new_practice, 3, 4)
+
+        if self.scales_checkbox.input.get() == 0:
+            self.scales_practiced_label.grid_remove()
+            self.scales_practiced_entry.grid_remove()
+
+    if page_status == "New Practice":
+
+
+
+# Custom widgets
 
 class MenuButton:
-    def __init__(self, master, text, row, padx=(20,0),pady=(0,0)):
+    def __init__(self, master,text, row, padx=(20,0),pady=(0,0)):
+        self.button_text = text
+        def page_status_command():
+            global page_status
+            if self.button_text == "Home":
+                page_status = "Home"
+            if self.button_text == "New Practice":
+                page_status = "New Practice"
+            if self.button_text == "Past Practices":
+                page_status = "Past Practices"
+            print(page_status)
+
         self.button = ctk.CTkButton(
             master,
+            command=page_status_command,
             width=170,
             height=35,
             fg_color="white",
@@ -132,14 +159,25 @@ class MenuButton:
             anchor="w",
             font=("Courier", 15),
             text_color="black",
-            hover_color="#F7F7F7"
+            hover_color="#e4ebe1"
         )
+
         self.button.grid(row=row, column=0, padx=padx, pady=pady, sticky="w")
+
+
+
+
+
+
+
+
 
 class FieldLabel:
     def __init__(self, window, text, row, column, padx=(15,15), pady=(15,15), sticky="w"):
         self.label = ctk.CTkLabel(window, text=text, font=("Courier", 15), bg_color="white")
         self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+        self.grid_remove = self.label.grid_remove
 
 class EntryField:
     def __init__(self, window, row, column, width=170,padx=(15,15), pady=(15,15)):
@@ -156,22 +194,27 @@ class EntryField:
         )
         self.entry.grid(row=row, column=column, padx=padx, pady=pady, sticky="w")
 
+        self.grid_remove = self.entry.grid_remove
+
 class CheckBoxField:
-    def __init__(self, window, row, column, text="", padx=(75,0), pady=(15,15)):
+    def __init__(self, window, row, column, text="", padx=(75,0), pady=(15,15), command=None):
         self.input = ctk.IntVar()
         self.checkbox = CTkCheckBox(
             window,
             variable=self.input,
+            command=command,
             checkbox_height=20,
             checkbox_width=20,
             text=text,
             border_color="#E0E0E0",
             border_width=1,
-            fg_color="#d3dbd0",
+            fg_color="#d3d9d0",
             hover_color="#E0E0E0",
             checkmark_color="white"
         )
         self.checkbox.grid(row=row, column=column, padx=padx, pady=pady)
+
+        self.configure = self.checkbox.configure
 
 
 class SaveButton:
@@ -186,12 +229,15 @@ class SaveButton:
             text="Save",
             border_color="#E0E0E0",
             border_width=1,
-            hover_color="#d3dbd0",
+            hover_color="#e4ebe1",
         )
         self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+
+
+
 
 
 ui = AppUI(root)
 
 root.mainloop()
-
