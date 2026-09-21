@@ -1,12 +1,23 @@
 import customtkinter as ctk
-from customtkinter import CTkCheckBox
+import adagio_widgets as aw
+import logic
 
 root = ctk.CTk()
+
 root.title("Adagio")
 root.geometry("1080x588")
 ctk.set_appearance_mode("light")
-root.config(bg="white")
-page_status="Home"
+root.configure(background="white")
+
+"""
+def test_callback(variable_name, index, operation):
+    if page_status.get() == "New Practice":
+        ui.new_practice_page.new_practice_grid()
+    if page_status.get() != "New Practice":
+        ui.new_practice_page.new_practice_grid_remove()
+
+page_status.trace_add("write", test_callback)
+"""
 
 class AppUI:
     def __init__(self, window):
@@ -23,23 +34,27 @@ class AppUI:
         self.frame_side_bar.grid_propagate(False)
         self.frame_side_bar.grid(row=0,column=0)
 
-        # Main screen frame
-        self.frame_main_screen = ctk.CTkFrame(
+        # Main page frame
+        self.frame_main_page=ctk.CTkFrame(
             window,
             width=850,
             height=588,
             fg_color="white",
+            bg_color="white",
             corner_radius=0
         )
-        self.frame_main_screen.grid_propagate(False)
-        self.frame_main_screen.grid(row=0,column=1)
+
+        self.frame_main_page.grid_propagate(False)
+        self.frame_main_page.grid(row=0, column=1)
+
 
         # Sidebar UI
         self.side_bar=SideBarUI(self.frame_side_bar)
 
-
         # New practice page UI
-        self.new_practice_page=NewPracticePageUI(self.frame_main_screen)
+
+        self.new_practice_page = NewPracticePageUI(self.frame_main_page)
+
 
 
 class SideBarUI:
@@ -78,13 +93,25 @@ class SideBarUI:
 
 class NewPracticePageUI:
     def __init__(self, window):
+        # Main screen frame
+        self.frame_new_practice_screen = ctk.CTkFrame(
+            window,
+            width=850,
+            height=588,
+            fg_color="white",
+            bg_color="white",
+            corner_radius=0
+        )
+        self.frame_new_practice_screen.grid_propagate(False)
+
+
         # Page title
-        self.page_title_label = ctk.CTkLabel(window, text="New Practice", font=("Courier", 20, "bold"), bg_color="white")
+        self.page_title_label = ctk.CTkLabel(self.frame_new_practice_screen, text="New Practice", font=("Courier", 20, "bold"), bg_color="white")
         self.page_title_label.grid(row=0, column=0, padx=65, pady=(50,20), sticky="w")
 
         # Practice form frame
         self.frame_new_practice = ctk.CTkFrame(
-            window,
+            self.frame_new_practice_screen,
             width=750,
             height=309,
             fg_color="white",
@@ -100,37 +127,46 @@ class NewPracticePageUI:
         self.frame_new_practice.grid(row=1, column=0, padx=50)
 
         # Practice form UI
-        self.date_label = FieldLabel(self.frame_new_practice, "Date:", 1, 1)
-        self.date_entry = EntryField(self.frame_new_practice, 1, 2)
-        self.practice_time_label = FieldLabel(self.frame_new_practice, "Practice Time:", 1, 3)
-        self.practice_time_entry = EntryField(self.frame_new_practice, 1, 4, width=100)
+        self.date_label = aw.FieldLabel(self.frame_new_practice, "Date:", 1, 1)
+        self.date_entry = aw.Entry(self.frame_new_practice, 1, 2)
+
+        self.practice_time_label = aw.FieldLabel(self.frame_new_practice, "Practice Time:", 1, 3)
+        self.practice_time_entry = aw.Entry(self.frame_new_practice, 1, 4, width=100)
         self.practice_time_entry.input = ctk.IntVar()
-        self.composer_label = FieldLabel(self.frame_new_practice, "Composer:", 2, 1)
-        self.composer_entry = EntryField(self.frame_new_practice, 2, 2)
-        self.piece_label = FieldLabel(self.frame_new_practice, "Piece:", 2, 3)
-        self.piece_entry = EntryField(self.frame_new_practice, 2, 4)
-        self.scales_label = FieldLabel(self.frame_new_practice, "Scales:", 3, 1)
-        self.scales_checkbox = CheckBoxField(self.frame_new_practice, row=3, column=2, command=self.scales_yes_command)
-        self.sight_reading_label = FieldLabel(self.frame_new_practice, "Sight Reading:", 4, 1)
-        self.sight_reading_checkbox = CheckBoxField(self.frame_new_practice, 4, 2)
-        self.mins_label  = FieldLabel(self.frame_new_practice, "mins", 1, 4, sticky="e")
+        self.mins_label  = aw.FieldLabel(self.frame_new_practice, "mins", 1, 4, sticky="e")
+
+        self.composer_label = aw.FieldLabel(self.frame_new_practice, "Composer:", 2, 1)
+        self.composer_entry = aw.Entry(self.frame_new_practice, 2, 2)
+
+        self.piece_label = aw.FieldLabel(self.frame_new_practice, "Piece:", 2, 3)
+        self.piece_entry = aw.Entry(self.frame_new_practice, 2, 4)
+
+        self.scales_label = aw.FieldLabel(self.frame_new_practice, "Scales:", 3, 1)
+        self.scales_checkbox = aw.CheckBox(self.frame_new_practice, row=3, column=2, command=self.scales_yes_command)
         self.scales_practiced_label = None
         self.scales_practiced_entry = None
 
-        self.save_button = SaveButton(self.frame_new_practice, 4, 4, pady=(30,0))
+        self.sight_reading_label = aw.FieldLabel(self.frame_new_practice, "Sight Reading:", 4, 1)
+        self.sight_reading_checkbox = aw.CheckBox(self.frame_new_practice, 4, 2)
+
+        self.save_button = aw.SaveButton(self.frame_new_practice, 4, 4, pady=(30,0))
 
     # Linking logic to UI
 
     def scales_yes_command(self):
         if self.scales_checkbox.input.get() == 1:
-            self.scales_practiced_label = FieldLabel(self.frame_new_practice, "Scales Practiced:", 3, 3, padx=(15, 0))
-            self.scales_practiced_entry = EntryField(self.frame_new_practice, 3, 4)
+            self.scales_practiced_label = aw.FieldLabel(self.frame_new_practice, "Scales Practiced:", 3, 3, padx=(15, 0))
+            self.scales_practiced_entry = aw.Entry(self.frame_new_practice, 3, 4)
 
         if self.scales_checkbox.input.get() == 0:
             self.scales_practiced_label.grid_remove()
             self.scales_practiced_entry.grid_remove()
 
-    if page_status == "New Practice":
+    def new_practice_grid(self):
+        self.frame_new_practice_screen.grid(row=0, column=0)
+
+    def new_practice_grid_remove(self):
+        self.frame_new_practice_screen.grid_remove()
 
 
 
@@ -142,12 +178,12 @@ class MenuButton:
         def page_status_command():
             global page_status
             if self.button_text == "Home":
-                page_status = "Home"
+                page_status.set("Home")
             if self.button_text == "New Practice":
-                page_status = "New Practice"
+                page_status.set("New Practice")
             if self.button_text == "Past Practices":
-                page_status = "Past Practices"
-            print(page_status)
+                page_status.set("Past Practices")
+            print(page_status.get())
 
         self.button = ctk.CTkButton(
             master,
@@ -163,79 +199,6 @@ class MenuButton:
         )
 
         self.button.grid(row=row, column=0, padx=padx, pady=pady, sticky="w")
-
-
-
-
-
-
-
-
-
-class FieldLabel:
-    def __init__(self, window, text, row, column, padx=(15,15), pady=(15,15), sticky="w"):
-        self.label = ctk.CTkLabel(window, text=text, font=("Courier", 15), bg_color="white")
-        self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
-
-        self.grid_remove = self.label.grid_remove
-
-class EntryField:
-    def __init__(self, window, row, column, width=170,padx=(15,15), pady=(15,15)):
-        self.input = ctk.StringVar()
-        self.entry = ctk.CTkEntry(
-            window,
-            textvariable=self.input,
-            border_color="#E0E0E0",
-            border_width=1,
-            fg_color="#F7F7F7",
-            font=("Courier", 15),
-            width=width,
-            height=35,
-        )
-        self.entry.grid(row=row, column=column, padx=padx, pady=pady, sticky="w")
-
-        self.grid_remove = self.entry.grid_remove
-
-class CheckBoxField:
-    def __init__(self, window, row, column, text="", padx=(75,0), pady=(15,15), command=None):
-        self.input = ctk.IntVar()
-        self.checkbox = CTkCheckBox(
-            window,
-            variable=self.input,
-            command=command,
-            checkbox_height=20,
-            checkbox_width=20,
-            text=text,
-            border_color="#E0E0E0",
-            border_width=1,
-            fg_color="#d3d9d0",
-            hover_color="#E0E0E0",
-            checkmark_color="white"
-        )
-        self.checkbox.grid(row=row, column=column, padx=padx, pady=pady)
-
-        self.configure = self.checkbox.configure
-
-
-class SaveButton:
-    def __init__(self, window, row, column, padx=(15,15), pady=(15,15), sticky="e"):
-        self.button = ctk.CTkButton(
-            window,
-            width=75,
-            height=25,
-            fg_color="white",
-            font=("Courier", 14),
-            text_color="black",
-            text="Save",
-            border_color="#E0E0E0",
-            border_width=1,
-            hover_color="#e4ebe1",
-        )
-        self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
-
-
-
-
 
 
 ui = AppUI(root)
