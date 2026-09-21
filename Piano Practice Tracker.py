@@ -7,7 +7,7 @@ root.title("Practice Partner")
 # Load past data into practice_data list
 import json
 
-with open("practice_data.json", "r") as practice_data_file:
+with open(".venv/archive/practice_data.json", "r") as practice_data_file:
     if practice_data_file.read() != "":
         practice_data_file.seek(0)
         practice_data=json.load(practice_data_file)
@@ -116,7 +116,7 @@ def save_command():
                 "Scales practiced": "N/A",
                 "Sight reading": record_sight_reading_yes.get()}
         practice_data.append(new_record)
-        with open("practice_data.json", "w") as new_practice_data_file:
+        with open(".venv/archive/practice_data.json", "w") as new_practice_data_file:
             json.dump(practice_data, new_practice_data_file)
 
         # Clears fields after save
@@ -172,7 +172,7 @@ def search_command():
 
     # Displaying data for new search
     row=1
-    with (open("practice_data.json", "r") as practice_data_file):
+    with (open(".venv/archive/practice_data.json", "r") as practice_data_file):
         if practice_data_file.read() != "":
             practice_data_file.seek(0)
             practice_data_python=json.load(practice_data_file)
@@ -728,8 +728,6 @@ test_data=[
         "Sight reading": "Test 2"
     }
 ]
-
-
 
 
 root.mainloop()
