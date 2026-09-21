@@ -1,7 +1,17 @@
-import customtkinter as ctk
+# Current page status
 
-current_page=ctk.StringVar()
 
-if current_page.get() == "":
-    current_page.set("Home")
+
+class Test:
+    def __init__(self):
+        self.current_page = "Home"
+
+    def menu_button_command(self,button):
+        if button == "Home":
+            self.current_page = "Home"
+        if button == "New Practice":
+            self.current_page="New Practice"
+        if button == "Past Practices":
+            self.current_page="Past Practices"
+        return self.current_page
 
