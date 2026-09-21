@@ -1,7 +1,7 @@
 import customtkinter as ctk
 
 class CheckBox:
-    def __init__(self, window, row, column, text="", padx=(75,0), pady=(15,15), command=None):
+    def __init__(self, window, text="", command=None):
         self.input = ctk.IntVar()
         self.checkbox = ctk.CTkCheckBox(
             window,
@@ -16,14 +16,17 @@ class CheckBox:
             hover_color="#E0E0E0",
             checkmark_color="white"
         )
-        self.checkbox.grid(row=row, column=column, padx=padx, pady=pady)
 
-        self.configure = self.checkbox.configure
+    def grid(self, row, column, padx=(75,0), pady=(15,15), sticky="w"):
+        self.checkbox.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+    def grid_remove(self):
+        self.checkbox.grid_remove()
 
 
 
 class Entry:
-    def __init__(self, window, row, column, width=170,padx=(15,15), pady=(15,15)):
+    def __init__(self, window, width=170):
         self.input = ctk.StringVar()
         self.entry = ctk.CTkEntry(
             window,
@@ -35,17 +38,26 @@ class Entry:
             width=width,
             height=35,
         )
-        self.entry.grid(row=row, column=column, padx=padx, pady=pady, sticky="w")
+
+    def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
+        self.entry.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+    def grid_remove(self):
+        self.entry.grid_remove()
+
 
 class FieldLabel:
-    def __init__(self, window, text, row, column, padx=(15,15), pady=(15,15), sticky="w"):
+    def __init__(self, window, text):
         self.label = ctk.CTkLabel(window, text=text, font=("Courier", 15), bg_color="white")
+
+    def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-        self.grid_remove = self.label.grid_remove
+    def grid_remove(self):
+        self.label.grid_remove()
 
 class SaveButton:
-    def __init__(self, window, row, column, padx=(15,15), pady=(15,15), sticky="e"):
+    def __init__(self, window):
         self.button = ctk.CTkButton(
             window,
             width=75,
@@ -58,4 +70,9 @@ class SaveButton:
             border_width=1,
             hover_color="#e4ebe1",
         )
+
+    def grid(self, row, column, padx=(15, 15), pady=(15, 15), sticky="e"):
         self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+    def grid_remove(self):
+        self.button.grid_remove()

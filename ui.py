@@ -1,6 +1,6 @@
 import customtkinter as ctk
 import adagio_widgets as aw
-import logic
+#import logic
 
 root = ctk.CTk()
 
@@ -9,7 +9,7 @@ root.geometry("1080x588")
 ctk.set_appearance_mode("light")
 root.configure(background="white")
 
-"""
+""""
 def test_callback(variable_name, index, operation):
     if page_status.get() == "New Practice":
         ui.new_practice_page.new_practice_grid()
@@ -127,29 +127,45 @@ class NewPracticePageUI:
         self.frame_new_practice.grid(row=1, column=0, padx=50)
 
         # Practice form UI
-        self.date_label = aw.FieldLabel(self.frame_new_practice, "Date:", 1, 1)
-        self.date_entry = aw.Entry(self.frame_new_practice, 1, 2)
+        self.date_label = aw.FieldLabel(self.frame_new_practice, "Date:")
+        self.date_label.grid(row=1, column=1)
+        self.date_entry = aw.Entry(self.frame_new_practice)
+        self.date_entry.grid(row=1, column=2)
 
-        self.practice_time_label = aw.FieldLabel(self.frame_new_practice, "Practice Time:", 1, 3)
-        self.practice_time_entry = aw.Entry(self.frame_new_practice, 1, 4, width=100)
+        self.practice_time_label = aw.FieldLabel(self.frame_new_practice, "Practice Time:")
+        self.practice_time_label.grid(row=1, column=3)
+        self.practice_time_entry = aw.Entry(self.frame_new_practice, width=100)
+        self.practice_time_entry.grid(row=1, column=4)
         self.practice_time_entry.input = ctk.IntVar()
-        self.mins_label  = aw.FieldLabel(self.frame_new_practice, "mins", 1, 4, sticky="e")
+        self.mins_label  = aw.FieldLabel(self.frame_new_practice, "mins")
+        self.mins_label.grid(row=1, column=4, sticky="e")
 
-        self.composer_label = aw.FieldLabel(self.frame_new_practice, "Composer:", 2, 1)
-        self.composer_entry = aw.Entry(self.frame_new_practice, 2, 2)
+        self.composer_label = aw.FieldLabel(self.frame_new_practice, "Composer:")
+        self.composer_label.grid(row=2, column=1)
+        self.composer_entry = aw.Entry(self.frame_new_practice)
+        self.composer_entry.grid(row=2, column=2)
 
-        self.piece_label = aw.FieldLabel(self.frame_new_practice, "Piece:", 2, 3)
-        self.piece_entry = aw.Entry(self.frame_new_practice, 2, 4)
+        self.piece_label = aw.FieldLabel(self.frame_new_practice, "Piece:")
+        self.piece_label.grid(row=2, column=3)
+        self.piece_entry = aw.Entry(self.frame_new_practice)
+        self.piece_entry.grid(row=2, column=4)
 
-        self.scales_label = aw.FieldLabel(self.frame_new_practice, "Scales:", 3, 1)
-        self.scales_checkbox = aw.CheckBox(self.frame_new_practice, row=3, column=2, command=self.scales_yes_command)
+        self.scales_label = aw.FieldLabel(self.frame_new_practice, "Scales:")
+        self.scales_label.grid(row=3, column=1)
+        self.scales_checkbox = aw.CheckBox(self.frame_new_practice, command=self.scales_yes_command)
+        self.scales_checkbox.grid(row=3, column=2)
         self.scales_practiced_label = None
         self.scales_practiced_entry = None
 
-        self.sight_reading_label = aw.FieldLabel(self.frame_new_practice, "Sight Reading:", 4, 1)
-        self.sight_reading_checkbox = aw.CheckBox(self.frame_new_practice, 4, 2)
+        self.sight_reading_label = aw.FieldLabel(self.frame_new_practice, "Sight Reading:")
+        self.sight_reading_label.grid(row=4, column=1)
+        self.sight_reading_checkbox = aw.CheckBox(self.frame_new_practice)
+        self.sight_reading_checkbox.grid(row=4, column=2)
 
-        self.save_button = aw.SaveButton(self.frame_new_practice, 4, 4, pady=(30,0))
+        self.save_button = aw.SaveButton(self.frame_new_practice)
+        self.save_button.grid(row=4, column=4, pady=(30,0))
+
+        self.frame_new_practice_screen.grid(row=0, column=0)
 
     # Linking logic to UI
 
@@ -161,6 +177,8 @@ class NewPracticePageUI:
         if self.scales_checkbox.input.get() == 0:
             self.scales_practiced_label.grid_remove()
             self.scales_practiced_entry.grid_remove()
+
+
 
     def new_practice_grid(self):
         self.frame_new_practice_screen.grid(row=0, column=0)
@@ -175,6 +193,7 @@ class NewPracticePageUI:
 class MenuButton:
     def __init__(self, master,text, row, padx=(20,0),pady=(0,0)):
         self.button_text = text
+        """"
         def page_status_command():
             global page_status
             if self.button_text == "Home":
@@ -184,10 +203,10 @@ class MenuButton:
             if self.button_text == "Past Practices":
                 page_status.set("Past Practices")
             print(page_status.get())
-
+        """
         self.button = ctk.CTkButton(
             master,
-            command=page_status_command,
+            #command=page_status_command,
             width=170,
             height=35,
             fg_color="white",
