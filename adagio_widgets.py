@@ -20,9 +20,6 @@ class CheckBox:
     def grid(self, row, column, padx=(75,0), pady=(15,15), sticky="w"):
         self.checkbox.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-
-
-
 class Entry:
     def __init__(self, window, width=170):
         self.input = ctk.StringVar()
@@ -40,15 +37,12 @@ class Entry:
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.entry.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-
-
 class FieldLabel:
     def __init__(self, window, text):
         self.label = ctk.CTkLabel(window, text=text, font=("Courier", 15), bg_color="white")
 
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
-
 
 class SaveButton:
     def __init__(self, window):
@@ -68,18 +62,14 @@ class SaveButton:
     def grid(self, row, column, padx=(15, 15), pady=(15, 15), sticky="e"):
         self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-
-
 class MenuButton:
-    def __init__(self, window, text, command=None):
-        self.button_text = text
-
+    def __init__(self, window, text, command=None, fg_color="white"):
         self.button = ctk.CTkButton(
             window,
             command=command,
             width=170,
             height=35,
-            fg_color="white",
+            fg_color=fg_color,
             text=text,
             anchor="w",
             font=("Courier", 15),
@@ -89,3 +79,6 @@ class MenuButton:
 
     def grid(self, row, column, padx=(20, 0), pady=(0, 0),  sticky="w"):
         self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+    def configure(self, fg_color):
+        self.button.configure(fg_color=fg_color)

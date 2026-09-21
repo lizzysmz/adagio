@@ -1,5 +1,3 @@
-from encodings import search_function
-
 import customtkinter as ctk
 import adagio_widgets as aw
 import logic
@@ -65,11 +63,19 @@ class AppUI:
         self.current_page = self.current_page_status.change_current_page_status(button_text)
         if self.current_page == "Home":
             self.home_page.lift()
+            self.side_bar.home_button.configure(fg_color="#e4ebe1")
+            self.side_bar.new_practice_button.configure(fg_color="white")
+            self.side_bar.past_practices_button.configure(fg_color="white")
         if self.current_page == "New Practice":
             self.new_practice_page.lift()
+            self.side_bar.home_button.configure(fg_color="white")
+            self.side_bar.new_practice_button.configure(fg_color="#e4ebe1")
+            self.side_bar.past_practices_button.configure(fg_color="white")
         if self.current_page == "Past Practices":
             self.past_practices_page.lift()
-
+            self.side_bar.home_button.configure(fg_color="white")
+            self.side_bar.new_practice_button.configure(fg_color="white")
+            self.side_bar.past_practices_button.configure(fg_color="#e4ebe1")
 
 class SideBarUI:
     def __init__(self, window):
@@ -100,6 +106,7 @@ class SideBarUI:
         self.home_button = aw.MenuButton(
             self.frame_side_menu,
             "Home",
+            fg_color="#e4ebe1",
             command=lambda: ui.change_main_page("Home")
         )
         self.home_button.grid(row=2, column=0)
@@ -110,12 +117,12 @@ class SideBarUI:
         )
         print()
         self.new_practice_button.grid(row=3, column=0)
-        self.past_practice_button = aw.MenuButton(
+        self.past_practices_button = aw.MenuButton(
             self.frame_side_menu,
             "Past Practices",
             command=lambda: ui.change_main_page("Past Practices")
         )
-        self.past_practice_button.grid(row=4, column=0)
+        self.past_practices_button.grid(row=4, column=0)
 
     # Menu Button command
 
