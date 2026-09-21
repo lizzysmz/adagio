@@ -2,11 +2,11 @@
 
 
 
-class Test:
+class CurrentPageStatus:
     def __init__(self):
         self.current_page = "Home"
 
-    def menu_button_command(self,button):
+    def change_current_page_status(self, button):
         if button == "Home":
             self.current_page = "Home"
         if button == "New Practice":

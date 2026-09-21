@@ -1,3 +1,5 @@
+from encodings import search_function
+
 import customtkinter as ctk
 import adagio_widgets as aw
 import logic
@@ -12,14 +14,17 @@ root.configure(background="white")
 
 class AppUI:
     def __init__(self, window):
+        # Link page status logic to UI - status auto sets to "Home" upon launch
+        self.current_page_status = logic.CurrentPageStatus()
+        self.current_page = self.current_page_status.current_page
         # Sidebar frame
-        self.test_class = logic.Test()
-        self.current_page = self.test_class.current_page
+
         self.frame_side_bar=ctk.CTkFrame(
             window,
             width=230,
             height=588,
             fg_color="white",
+            bg_color="white",
             border_width=1,
             border_color="#E0E0E0",
             corner_radius=0
@@ -46,13 +51,24 @@ class AppUI:
 
         # New Practice UI
         self.new_practice_page = NewPracticePageUI(self.frame_main)
+        self.new_practice_page.grid(row=0, column=0)
+
+        # Past Practices UI
+        self.past_practices_page = PastPracticesPageUI(self.frame_main)
+        self.past_practices_page.grid(row=0, column=0)
+
+        # Home UI
+        self.home_page = HomePageUI(self.frame_main)
+        self.home_page.grid(row=0, column=0)
 
     def change_main_page(self, button_text):
-        self.current_page = self.test_class.menu_button_command(button_text)
+        self.current_page = self.current_page_status.change_current_page_status(button_text)
+        if self.current_page == "Home":
+            self.home_page.lift()
         if self.current_page == "New Practice":
-            self.new_practice_page.grid(row=0, column=1)
-        if self.current_page != "New Practice":
-            self.new_practice_page.grid_remove()
+            self.new_practice_page.lift()
+        if self.current_page == "Past Practices":
+            self.past_practices_page.lift()
 
 
 class SideBarUI:
@@ -102,7 +118,6 @@ class SideBarUI:
         self.past_practice_button.grid(row=4, column=0)
 
     # Menu Button command
-
 
 class NewPracticePageUI:
     def __init__(self, window):
@@ -186,14 +201,59 @@ class NewPracticePageUI:
 
         self.frame_main_new_practice.grid(row=row, column=column)
 
-    def grid_remove(self):
-        self.frame_main_new_practice.grid_remove()
+    def lift(self):
+        self.frame_main_new_practice.lift()
+
+class HomePageUI:
+    def __init__(self, window):
+        # Main screen frame
+        self.frame_main_home = ctk.CTkFrame(
+            window,
+            width=850,
+            height=588,
+            fg_color="white",
+            bg_color="white",
+            corner_radius=0
+        )
+        self.frame_main_home.grid_propagate(False)
 
 
+        # Page title
+        self.page_title_label = ctk.CTkLabel(self.frame_main_home, text="Home", font=("Courier", 20, "bold"), bg_color="white")
+        self.page_title_label.grid(row=0, column=0, padx=65, pady=(50,20), sticky="w")
+
+    #grid methods
+    def grid(self, row, column):
+        self.frame_main_home.grid(row=row, column=column)
+
+    def lift(self):
+        self.frame_main_home.lift()
+
+class PastPracticesPageUI:
+    def __init__(self, window):
+        # Main screen frame
+        self.frame_main_past_practices = ctk.CTkFrame(
+            window,
+            width=850,
+            height=588,
+            fg_color="white",
+            bg_color="white",
+            corner_radius=0
+        )
+        self.frame_main_past_practices.grid_propagate(False)
+
+        # Page title
+        self.page_title_label = ctk.CTkLabel(self.frame_main_past_practices, text="Past Practices", font=("Courier", 20, "bold"),
+                                             bg_color="white")
+        self.page_title_label.grid(row=0, column=0, padx=65, pady=(50, 20), sticky="w")
+
+    # grid methods
+    def grid(self, row, column):
+        self.frame_main_past_practices.grid(row=row, column=column)
+
+    def lift(self):
+        self.frame_main_past_practices.lift()
 
 ui = AppUI(root)
-
-
-
 
 root.mainloop()
