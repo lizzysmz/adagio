@@ -20,8 +20,6 @@ class CheckBox:
     def grid(self, row, column, padx=(75,0), pady=(15,15), sticky="w"):
         self.checkbox.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-    def grid_remove(self):
-        self.checkbox.grid_remove()
 
 
 
@@ -42,8 +40,6 @@ class Entry:
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.entry.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-    def grid_remove(self):
-        self.entry.grid_remove()
 
 
 class FieldLabel:
@@ -53,8 +49,6 @@ class FieldLabel:
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-    def grid_remove(self):
-        self.label.grid_remove()
 
 class SaveButton:
     def __init__(self, window):
@@ -74,5 +68,24 @@ class SaveButton:
     def grid(self, row, column, padx=(15, 15), pady=(15, 15), sticky="e"):
         self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
-    def grid_remove(self):
-        self.button.grid_remove()
+
+
+class MenuButton:
+    def __init__(self, window, text, command=None):
+        self.button_text = text
+
+        self.button = ctk.CTkButton(
+            window,
+            command=command,
+            width=170,
+            height=35,
+            fg_color="white",
+            text=text,
+            anchor="w",
+            font=("Courier", 15),
+            text_color="black",
+            hover_color="#e4ebe1"
+        )
+
+    def grid(self, row, column, padx=(20, 0), pady=(0, 0),  sticky="w"):
+        self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
