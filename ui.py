@@ -115,7 +115,6 @@ class SideBarUI:
             "New Practice",
             command=lambda: ui.change_main_page("New Practice")
         )
-        print()
         self.new_practice_button.grid(row=3, column=0)
         self.past_practices_button = aw.MenuButton(
             self.frame_side_menu,
@@ -162,46 +161,47 @@ class NewPracticePageUI:
         self.frame_form.grid(row=1, column=0, padx=50)
 
         # Practice form UI
+        self.user_input_fields=[]
         self.date_label = aw.FieldLabel(self.frame_form, "Date:")
         self.date_label.grid(row=1, column=1)
-        self.date_entry = aw.Entry(self.frame_form)
+        self.date_entry = aw.Entry(self.frame_form, "Date", obj=self)
         self.date_entry.grid(row=1, column=2)
 
         self.practice_time_label = aw.FieldLabel(self.frame_form, "Practice Time:")
         self.practice_time_label.grid(row=1, column=3)
-        self.practice_time_entry = aw.Entry(self.frame_form, width=100)
+        self.practice_time_entry = aw.Entry(self.frame_form, "Time", width=100, obj=self)
         self.practice_time_entry.grid(row=1, column=4)
         self.practice_time_entry.input = ctk.IntVar()
-        self.mins_label  = aw.FieldLabel(self.frame_form, "mins")
+        self.mins_label = aw.FieldLabel(self.frame_form, "mins")
         self.mins_label.grid(row=1, column=4, sticky="e")
 
         self.composer_label = aw.FieldLabel(self.frame_form, "Composer:")
         self.composer_label.grid(row=2, column=1)
-        self.composer_entry = aw.Entry(self.frame_form)
+        self.composer_entry = aw.Entry(self.frame_form, "Composer", obj=self)
         self.composer_entry.grid(row=2, column=2)
 
         self.piece_label = aw.FieldLabel(self.frame_form, "Piece:")
         self.piece_label.grid(row=2, column=3)
-        self.piece_entry = aw.Entry(self.frame_form)
+        self.piece_entry = aw.Entry(self.frame_form, "Piece", obj=self)
         self.piece_entry.grid(row=2, column=4)
 
         self.scales_label = aw.FieldLabel(self.frame_form, "Scales:")
         self.scales_label.grid(row=3, column=1)
-        self.scales_checkbox = aw.CheckBox(self.frame_form)
+        self.scales_checkbox = aw.CheckBox(self.frame_form, "Scales", obj=self)
         self.scales_checkbox.grid(row=3, column=2)
         self.scales_practiced_label = aw.FieldLabel(self.frame_form, "Scales Practiced:")
         #if logic.show_scales == True:
             #self.scales_practiced_label.grid(row=3, column=3, padx=(15,0))
-        self.scales_practiced_entry = aw.Entry(self.frame_form)
+        self.scales_practiced_entry = aw.Entry(self.frame_form, "Scales Practiced", obj=self)
         #if logic.show_scales == True:
             #self.scales_practiced_entry.grid(row=3, column=4)
 
         self.sight_reading_label = aw.FieldLabel(self.frame_form, "Sight Reading:")
         self.sight_reading_label.grid(row=4, column=1)
-        self.sight_reading_checkbox = aw.CheckBox(self.frame_form)
+        self.sight_reading_checkbox = aw.CheckBox(self.frame_form, "Sight Reading", obj=self)
         self.sight_reading_checkbox.grid(row=4, column=2)
 
-        self.save_button = aw.SaveButton(self.frame_form)
+        self.save_button = aw.SaveButton(self.frame_form, command=lambda:logic.save_new_practice_data(self.user_input_fields))
         self.save_button.grid(row=4, column=4, pady=(30,0))
 
     def grid(self, row, column):

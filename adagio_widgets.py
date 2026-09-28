@@ -1,7 +1,9 @@
 import customtkinter as ctk
 
 class CheckBox:
-    def __init__(self, window, text="", command=None):
+    def __init__(self, window, name, obj, text="", command=None):
+        obj.user_input_fields.append(self)
+        self.name = name
         self.input = ctk.IntVar()
         self.checkbox = ctk.CTkCheckBox(
             window,
@@ -21,7 +23,9 @@ class CheckBox:
         self.checkbox.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
 class Entry:
-    def __init__(self, window, width=170):
+    def __init__(self, window, name, obj, width=170):
+        obj.user_input_fields.append(self)
+        self.name = name
         self.input = ctk.StringVar()
         self.entry = ctk.CTkEntry(
             window,
@@ -45,9 +49,10 @@ class FieldLabel:
         self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
 class SaveButton:
-    def __init__(self, window):
+    def __init__(self, window, command=None):
         self.button = ctk.CTkButton(
             window,
+            command=command,
             width=75,
             height=25,
             fg_color="white",
@@ -56,7 +61,7 @@ class SaveButton:
             text="Save",
             border_color="#E0E0E0",
             border_width=1,
-            hover_color="#e4ebe1",
+            hover_color="#e4ebe1"
         )
 
     def grid(self, row, column, padx=(15, 15), pady=(15, 15), sticky="e"):
@@ -82,3 +87,5 @@ class MenuButton:
 
     def configure(self, fg_color):
         self.button.configure(fg_color=fg_color)
+
+
