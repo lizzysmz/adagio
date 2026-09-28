@@ -7,8 +7,8 @@ class CheckBox:
         self.input = ctk.IntVar()
         self.checkbox = ctk.CTkCheckBox(
             window,
-            variable=self.input,
             command=command,
+            variable=self.input,
             checkbox_height=20,
             checkbox_width=20,
             text=text,
@@ -32,7 +32,8 @@ class Entry:
             textvariable=self.input,
             border_color="#E0E0E0",
             border_width=1,
-            fg_color="#F7F7F7",
+            fg_color="white",
+            bg_color="white",
             font=("Courier", 15),
             width=width,
             height=35,

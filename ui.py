@@ -161,7 +161,9 @@ class NewPracticePageUI:
         self.frame_form.grid(row=1, column=0, padx=50)
 
         # Practice form UI
+        ## List which contains all input fields (used for saving data)
         self.user_input_fields=[]
+
         self.date_label = aw.FieldLabel(self.frame_form, "Date:")
         self.date_label.grid(row=1, column=1)
         self.date_entry = aw.Entry(self.frame_form, "Date", obj=self)
@@ -187,14 +189,12 @@ class NewPracticePageUI:
 
         self.scales_label = aw.FieldLabel(self.frame_form, "Scales:")
         self.scales_label.grid(row=3, column=1)
-        self.scales_checkbox = aw.CheckBox(self.frame_form, "Scales", obj=self)
+        self.scales_checkbox = aw.CheckBox(self.frame_form, "Scales", obj=self, command = lambda: self.show_scales_practiced(self.user_input_fields, self.frame_form))
         self.scales_checkbox.grid(row=3, column=2)
         self.scales_practiced_label = aw.FieldLabel(self.frame_form, "Scales Practiced:")
-        #if logic.show_scales == True:
-            #self.scales_practiced_label.grid(row=3, column=3, padx=(15,0))
+
         self.scales_practiced_entry = aw.Entry(self.frame_form, "Scales Practiced", obj=self)
-        #if logic.show_scales == True:
-            #self.scales_practiced_entry.grid(row=3, column=4)
+
 
         self.sight_reading_label = aw.FieldLabel(self.frame_form, "Sight Reading:")
         self.sight_reading_label.grid(row=4, column=1)
@@ -203,6 +203,18 @@ class NewPracticePageUI:
 
         self.save_button = aw.SaveButton(self.frame_form, command=lambda:logic.save_new_practice_data(self.user_input_fields))
         self.save_button.grid(row=4, column=4, pady=(30,0))
+
+    def show_scales_practiced(self, widget_list, window):
+        outcome = logic.scales_practiced_logic(widget_list)
+        if outcome == 1:
+            self.scales_practiced_label.grid(row=3, column=3)
+            self.scales_practiced_entry.grid(row=3, column=4)
+
+        if outcome == 0:
+            self.scales_practiced_label.label.grid_remove()
+            self.scales_practiced_entry.entry.grid_remove()
+        window.update_idletasks()
+
 
     def grid(self, row, column):
 
