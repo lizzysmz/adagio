@@ -31,7 +31,4 @@ def save_new_practice_data(widget_list):
 
 # Showing "Scales practiced" field if "Scales" checkbox is ticked
 def scales_practiced_logic(widget_list):
-    for x in widget_list:
-        if x.name == "Scales":
-            return x.input.get()
-    return None
+    return (widget_list["Scales"]).input.get()

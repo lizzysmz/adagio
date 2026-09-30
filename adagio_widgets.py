@@ -2,7 +2,7 @@ import customtkinter as ctk
 
 class CheckBox:
     def __init__(self, window, name, obj, text="", command=None):
-        obj.user_input_fields.append(self)
+        obj.user_input_fields[name]=self
         self.name = name
         self.input = ctk.IntVar()
         self.checkbox = ctk.CTkCheckBox(
@@ -24,7 +24,7 @@ class CheckBox:
 
 class Entry:
     def __init__(self, window, name, obj, width=170):
-        obj.user_input_fields.append(self)
+        obj.user_input_fields[name]=self
         self.name = name
         self.input = ctk.StringVar()
         self.entry = ctk.CTkEntry(
@@ -42,12 +42,18 @@ class Entry:
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.entry.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
+    def grid_remove(self):
+        self.entry.grid_remove()
+
 class FieldLabel:
     def __init__(self, window, text):
         self.label = ctk.CTkLabel(window, text=text, font=("Courier", 15), bg_color="white")
 
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+    def grid_remove(self):
+        self.label.grid_remove()
 
 class SaveButton:
     def __init__(self, window, command=None):

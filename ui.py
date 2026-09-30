@@ -59,6 +59,8 @@ class AppUI:
         self.home_page = HomePageUI(self.frame_main)
         self.home_page.grid(row=0, column=0)
 
+
+
     def change_main_page(self, button_text):
         self.current_page = self.current_page_status.change_current_page_status(button_text)
         if self.current_page == "Home":
@@ -161,8 +163,8 @@ class NewPracticePageUI:
         self.frame_form.grid(row=1, column=0, padx=50)
 
         # Practice form UI
-        ## List which contains all input fields (used for saving data)
-        self.user_input_fields=[]
+        ## Dictionary which contains all input fields (used for saving data)
+        self.user_input_fields={}
 
         self.date_label = aw.FieldLabel(self.frame_form, "Date:")
         self.date_label.grid(row=1, column=1)
@@ -204,6 +206,7 @@ class NewPracticePageUI:
         self.save_button = aw.SaveButton(self.frame_form, command=lambda:logic.save_new_practice_data(self.user_input_fields))
         self.save_button.grid(row=4, column=4, pady=(30,0))
 
+
     def show_scales_practiced(self, widget_list, window):
         outcome = logic.scales_practiced_logic(widget_list)
         if outcome == 1:
@@ -211,8 +214,8 @@ class NewPracticePageUI:
             self.scales_practiced_entry.grid(row=3, column=4)
 
         if outcome == 0:
-            self.scales_practiced_label.label.grid_remove()
-            self.scales_practiced_entry.entry.grid_remove()
+            self.scales_practiced_label.grid_remove()
+            self.scales_practiced_entry.grid_remove()
         window.update_idletasks()
 
 
