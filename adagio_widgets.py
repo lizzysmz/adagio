@@ -4,6 +4,7 @@ class CheckBox:
     def __init__(self, window, name, obj, text="", command=None):
         obj.user_input_fields[name]=self
         self.name = name
+        self.type = "checkbox"
         self.input = ctk.IntVar()
         self.checkbox = ctk.CTkCheckBox(
             window,
@@ -26,6 +27,7 @@ class Entry:
     def __init__(self, window, name, obj, width=170):
         obj.user_input_fields[name]=self
         self.name = name
+        self.type = "entry"
         self.input = ctk.StringVar()
         self.entry = ctk.CTkEntry(
             window,

@@ -175,7 +175,6 @@ class NewPracticePageUI:
         self.practice_time_label.grid(row=1, column=3)
         self.practice_time_entry = aw.Entry(self.frame_form, "Time", width=100, obj=self)
         self.practice_time_entry.grid(row=1, column=4)
-        self.practice_time_entry.input = ctk.IntVar()
         self.mins_label = aw.FieldLabel(self.frame_form, "mins")
         self.mins_label.grid(row=1, column=4, sticky="e")
 
@@ -197,15 +196,13 @@ class NewPracticePageUI:
 
         self.scales_practiced_entry = aw.Entry(self.frame_form, "Scales Practiced", obj=self)
 
-
         self.sight_reading_label = aw.FieldLabel(self.frame_form, "Sight Reading:")
         self.sight_reading_label.grid(row=4, column=1)
         self.sight_reading_checkbox = aw.CheckBox(self.frame_form, "Sight Reading", obj=self)
         self.sight_reading_checkbox.grid(row=4, column=2)
 
-        self.save_button = aw.SaveButton(self.frame_form, command=lambda:logic.save_new_practice_data(self.user_input_fields))
+        self.save_button = aw.SaveButton(self.frame_form, command=self.save_button)
         self.save_button.grid(row=4, column=4, pady=(30,0))
-
 
     def show_scales_practiced(self, widget_list, window):
         outcome = logic.scales_practiced_logic(widget_list)
@@ -217,6 +214,18 @@ class NewPracticePageUI:
             self.scales_practiced_label.grid_remove()
             self.scales_practiced_entry.grid_remove()
         window.update_idletasks()
+
+    def save_button(self):
+        logic.save_new_practice_data(self.user_input_fields)
+        self.clear_input_fields()
+
+    def clear_input_fields(self):
+        for widget in self.user_input_fields.values():
+            if widget.type == "entry":
+                widget.input.set("")
+            if widget.type == "checkbox":
+                widget.input.set(0)
+                self.show_scales_practiced(self.user_input_fields, self.frame_form)
 
 
     def grid(self, row, column):
