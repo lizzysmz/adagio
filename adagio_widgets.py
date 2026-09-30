@@ -1,7 +1,7 @@
 import customtkinter as ctk
 
 class CheckBox:
-    def __init__(self, window, name, obj, text="", command=None):
+    def __init__(self, window, name, obj, state="normal", text="", command=None):
         obj.user_input_fields[name]=self
         self.name = name
         self.type = "checkbox"
@@ -17,14 +17,15 @@ class CheckBox:
             border_width=1,
             fg_color="#d3d9d0",
             hover_color="#E0E0E0",
-            checkmark_color="white"
+            checkmark_color="white",
+            state=state
         )
 
     def grid(self, row, column, padx=(75,0), pady=(15,15), sticky="w"):
         self.checkbox.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
 class Entry:
-    def __init__(self, window, name, obj, width=170):
+    def __init__(self, window, name, obj, state="normal",width=170):
         obj.user_input_fields[name]=self
         self.name = name
         self.type = "entry"
@@ -39,6 +40,7 @@ class Entry:
             font=("Courier", 15),
             width=width,
             height=35,
+            state=state
         )
 
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
@@ -47,9 +49,14 @@ class Entry:
     def grid_remove(self):
         self.entry.grid_remove()
 
-class FieldLabel:
+class Label:
     def __init__(self, window, text):
-        self.label = ctk.CTkLabel(window, text=text, font=("Courier", 15), bg_color="white")
+        self.label = ctk.CTkLabel(
+            window,
+            text=text,
+            font=("Courier", 15),
+            bg_color="white"
+        )
 
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
         self.label.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
@@ -57,8 +64,8 @@ class FieldLabel:
     def grid_remove(self):
         self.label.grid_remove()
 
-class SaveButton:
-    def __init__(self, window, command=None):
+class Button:
+    def __init__(self, window, text, command=None):
         self.button = ctk.CTkButton(
             window,
             command=command,
@@ -67,7 +74,7 @@ class SaveButton:
             fg_color="white",
             font=("Courier", 14),
             text_color="black",
-            text="Save",
+            text=text,
             border_color="#E0E0E0",
             border_width=1,
             hover_color="#e4ebe1"
