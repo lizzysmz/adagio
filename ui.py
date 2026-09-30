@@ -213,6 +213,7 @@ class NewPracticePageUI:
         if outcome == 0:
             self.scales_practiced_label.grid_remove()
             self.scales_practiced_entry.grid_remove()
+            self.scales_practiced_entry.input.set("")
         window.update_idletasks()
 
     def save_button(self):
@@ -226,7 +227,6 @@ class NewPracticePageUI:
             if widget.type == "checkbox":
                 widget.input.set(0)
                 self.show_scales_practiced(self.user_input_fields, self.frame_form)
-
 
     def grid(self, row, column):
 
