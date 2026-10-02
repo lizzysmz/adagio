@@ -1,3 +1,8 @@
 .idea/
 *.json
 Piano Practice Tracker v*.py
+/Adagio.spec
+/adagio.iconset/
+/build/
+/dist/
+/adagio.icns
