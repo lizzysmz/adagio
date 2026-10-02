@@ -35,12 +35,14 @@ class Entry:
             textvariable=self.input,
             border_color="#E0E0E0",
             border_width=1,
-            fg_color="white",
+            fg_color="#F7F7F7",
             bg_color="white",
             font=("Courier", 15),
             width=width,
             height=35,
-            state=state
+            state=state,
+            placeholder_text=self.input.get(),
+            placeholder_text_color="black"
         )
 
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
@@ -48,6 +50,12 @@ class Entry:
 
     def grid_remove(self):
         self.entry.grid_remove()
+
+    def configure(self, state="normal"):
+        self.entry.configure(state=state)
+
+    def after(self, ms, func):
+        self.entry.after(ms=ms, func=func)
 
 class Label:
     def __init__(self, window, text):
@@ -65,11 +73,11 @@ class Label:
         self.label.grid_remove()
 
 class Button:
-    def __init__(self, window, text, command=None):
+    def __init__(self, window, text, command=None, width=75):
         self.button = ctk.CTkButton(
             window,
             command=command,
-            width=75,
+            width=width,
             height=25,
             fg_color="white",
             font=("Courier", 14),
@@ -82,6 +90,12 @@ class Button:
 
     def grid(self, row, column, padx=(15, 15), pady=(15, 15), sticky="e"):
         self.button.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
+
+    def lift(self):
+        self.button.lift()
+
+    def configure(self,width):
+        self.button.configure(width)
 
 class MenuButton:
     def __init__(self, window, text, command=None, fg_color="white"):

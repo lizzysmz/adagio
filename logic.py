@@ -1,4 +1,6 @@
 import json
+from pathlib import Path
+from datetime import datetime
 
 # Current page status
 class CurrentPageStatus:
@@ -21,11 +23,52 @@ def save_new_practice_data(widget_list):
     for widget in widget_list.values():
         new_practice_dict.update({widget.name:widget.input.get()})
 
-    with open("practice_data.json", "r") as past_practice_data:
+    abs_path=Path("/Users/lizzysormaz/PycharmProjects/PianoPracticeTracker/dist/User Data/practice_data.json")
+    with open(abs_path, "r") as past_practice_data:
         database=json.load(past_practice_data)
         database.append(new_practice_dict)
-        json.dump(database, open("practice_data.json", "w"))
+        json.dump(database, open(abs_path, "w"))
 
-# Showing "Scales practiced" field if "Scales" checkbox is ticked
-def scales_practiced_logic(widget_list):
-    return (widget_list["Scales"]).input.get()
+def calculate_date():
+    today = datetime.today()
+    return today.strftime("%d%/%m/%Y")
+
+
+running = False
+counter = -3600
+
+def stopwatch(time_entry_input, time_entry_widget):
+    global counter
+    if running:
+        x = datetime.fromtimestamp(counter)
+        time_entry_input.set(x.strftime("%H:%M:%S"))
+        counter += 1
+        time_entry_widget.after(1000, lambda: stopwatch(time_entry_input, time_entry_widget))
+
+
+def start_stopwatch(time_entry_input, time_entry_widget, stop_button):
+    global running
+    running=True
+    stopwatch(time_entry_input, time_entry_widget)
+    stop_button.lift()
+    time_entry_widget.configure(state="disabled")
+
+def stop_stopwatch(time_entry_widget, start_widget):
+    global running
+    running = False
+    start_widget.lift()
+    time_entry_widget.configure(state="disabled")
+
+def reset_stopwatch(time_entry_input, start_widget):
+    global running
+    running = False
+    global counter
+    counter = -3600
+    time_entry_input.set("00:00:00")
+    start_widget.lift()
+
+def edit_stopwatch(time_entry_widget, start_widget):
+    global running
+    running = False
+    start_widget.lift()
+    time_entry_widget.configure(state="normal")

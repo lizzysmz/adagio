@@ -59,8 +59,6 @@ class AppUI:
         self.home_page = HomePageUI(self.frame_main)
         self.home_page.grid(row=0, column=0)
 
-
-
     def change_main_page(self, button_text):
         self.current_page = self.current_page_status.change_current_page_status(button_text)
         if self.current_page == "Home":
@@ -84,8 +82,6 @@ class AppUI:
             # Removes save confirmation pop-up if different page is selected
             if self.new_practice_page.frame_save_confirmation is not None:
                 self.new_practice_page.close_pop_up(self.new_practice_page.frame_save_confirmation)
-
-
 
 class SideBarUI:
     def __init__(self, window):
@@ -135,6 +131,12 @@ class SideBarUI:
 
 class NewPracticePageUI:
     def __init__(self, window):
+        ## Dictionary which contains all input fields (used for saving data etc.)
+        self.user_input_fields = {}
+
+        ## Variable for confirmation pop-up
+        self.frame_save_confirmation = None
+
         # Main screen frame
         self.frame_main_new_practice = ctk.CTkFrame(
             window,
@@ -151,76 +153,99 @@ class NewPracticePageUI:
         self.page_title_label = ctk.CTkLabel(self.frame_main_new_practice, text="New Practice", font=("Courier", 20, "bold"), bg_color="white")
         self.page_title_label.grid(row=0, column=0, padx=65, pady=(50,20), sticky="w")
 
-        # Practice form frame
-        self.frame_form = ctk.CTkFrame(
+        # Date/ time frame
+        self.frame_date_time = ctk.CTkFrame(
             self.frame_main_new_practice,
             width=750,
-            height=309,
+            height=75,
             fg_color="white",
             border_width=1,
             border_color="#E0E0E0",
             corner_radius=25
         )
-        self.frame_form.grid_propagate(False)
-        self.frame_form.columnconfigure((0, 5), minsize=20, weight=1)
-        self.frame_form.rowconfigure((0, 5), minsize=20, weight=1)
-        self.frame_form.columnconfigure((1, 2, 3, 4), minsize=177.5, weight=1)
-        self.frame_form.rowconfigure((1, 2, 3, 4), minsize=67.25, weight=1)
-        self.frame_form.grid(row=1, column=0, padx=50)
+        self.frame_date_time.grid_propagate(False)
+        self.frame_date_time.columnconfigure((0, 8), minsize=20, weight=1)
+        self.frame_date_time.columnconfigure(1, minsize=50, weight=1)
+        self.frame_date_time.columnconfigure(2, minsize=144, weight=1)
+        self.frame_date_time.columnconfigure(3, minsize=130, weight=1)
+        self.frame_date_time.columnconfigure(4, minsize=80, weight=1)
+        self.frame_date_time.columnconfigure((5,6,7), minsize=60, weight=1)
+        self.frame_date_time.rowconfigure((0, 2), minsize=5, weight=1)
 
-        # Practice form UI
-        ## Dictionary which contains all input fields (used for saving data)
-        self.user_input_fields={}
+        self.frame_date_time.grid(row=1, column=0, padx=50, pady=(0, 30))
 
-        ## Variable for confirmation pop-up
-        self.frame_save_confirmation = None
+        ## Date/time UI
+        self.date_label = aw.Label(self.frame_date_time, "Date:")
+        self.date_label.grid(row=1, column=1, padx=5)
+        self.date_entry = aw.Entry(self.frame_date_time, "Date", obj=self, width=120)
+        self.date_entry.input.set(logic.calculate_date())
+        self.date_entry.grid(row=1, column=2, padx=(5,30))
 
-        ## UI fields
-        self.date_label = aw.Label(self.frame_form, "Date:")
-        self.date_label.grid(row=1, column=1)
-        self.date_entry = aw.Entry(self.frame_form, "Date", obj=self)
-        self.date_entry.grid(row=1, column=2)
+        self.practice_time_label = aw.Label(self.frame_date_time, "Practice Time:")
+        self.practice_time_label.grid(row=1, column=3, padx=5)
+        self.practice_time_entry = aw.Entry(self.frame_date_time, "Time", width=90, obj=self, state="disabled")
+        self.practice_time_entry.input.set("00:00:00")
+        self.practice_time_entry.grid(row=1, column=4, padx=5)
 
-        self.practice_time_label = aw.Label(self.frame_form, "Practice Time:")
-        self.practice_time_label.grid(row=1, column=3)
-        self.practice_time_entry = aw.Entry(self.frame_form, "Time", width=100, obj=self)
-        self.practice_time_entry.grid(row=1, column=4)
-        self.mins_label = aw.Label(self.frame_form, "mins")
-        self.mins_label.grid(row=1, column=4, sticky="e")
+        self.stop_button = aw.Button(self.frame_date_time, "Stop", width=60, command=lambda: logic.stop_stopwatch(self.practice_time_entry, self.start_button))
+        self.stop_button.grid(row=1, column=5, padx=5)
+        self.start_button = aw.Button(self.frame_date_time, "Start", width=60, command=lambda: logic.start_stopwatch(self.practice_time_entry.input, self.practice_time_entry, self.stop_button))
+        self.start_button.grid(row=1, column=5, padx=5)
+        self.reset_button = aw.Button(self.frame_date_time, "Reset", width=60, command=lambda: logic.reset_stopwatch(self.practice_time_entry.input,self.start_button))
+        self.reset_button.grid(row=1, column=6, padx=5)
+        self.edit_button = aw.Button(self.frame_date_time, "Edit", width=60, command = lambda: logic.edit_stopwatch(self.practice_time_entry, self.start_button))
+        self.edit_button.grid(row=1, column=7, padx=5)
 
-        self.composer_label = aw.Label(self.frame_form, "Composer:")
-        self.composer_label.grid(row=2, column=1)
-        self.composer_entry = aw.Entry(self.frame_form, "Composer", obj=self)
-        self.composer_entry.grid(row=2, column=2)
+        # Practice info frame
+        self.frame_practice_info = ctk.CTkFrame(
+            self.frame_main_new_practice,
+            width=750,
+            height=230,
+            fg_color="white",
+            border_width=1,
+            border_color="#E0E0E0",
+            corner_radius=25
+        )
+        self.frame_practice_info.grid_propagate(False)
+        self.frame_practice_info.columnconfigure((0, 5), minsize=20, weight=1)
+        self.frame_practice_info.rowconfigure((0, 5), minsize=15, weight=1)
+        self.frame_practice_info.columnconfigure((1, 2, 3, 4), minsize=177.5, weight=1)
+        self.frame_practice_info.rowconfigure((1, 2, 3, 4), minsize=67.25, weight=1)
+        self.frame_practice_info.grid(row=2, column=0, padx=50)
 
-        self.piece_label = aw.Label(self.frame_form, "Piece:")
-        self.piece_label.grid(row=2, column=3)
-        self.piece_entry = aw.Entry(self.frame_form, "Piece", obj=self)
-        self.piece_entry.grid(row=2, column=4)
+        # Practice form info UI
+        self.composer_label = aw.Label(self.frame_practice_info, "Composer:")
+        self.composer_label.grid(row=1, column=1)
+        self.composer_entry = aw.Entry(self.frame_practice_info, "Composer", obj=self)
+        self.composer_entry.grid(row=1, column=2)
 
-        self.scales_label = aw.Label(self.frame_form, "Scales:")
-        self.scales_label.grid(row=3, column=1)
-        self.scales_checkbox = aw.CheckBox(self.frame_form, "Scales", obj=self, command = lambda: self.show_scales_practiced(self.user_input_fields, self.frame_form))
-        self.scales_checkbox.grid(row=3, column=2)
-        self.scales_practiced_label = aw.Label(self.frame_form, "Scales Practiced:")
+        self.piece_label = aw.Label(self.frame_practice_info, "Piece:")
+        self.piece_label.grid(row=1, column=3)
+        self.piece_entry = aw.Entry(self.frame_practice_info, "Piece", obj=self)
+        self.piece_entry.grid(row=1, column=4)
 
-        self.scales_practiced_entry = aw.Entry(self.frame_form, "Scales Practiced", obj=self)
+        self.scales_label = aw.Label(self.frame_practice_info, "Scales:")
+        self.scales_label.grid(row=2, column=1)
+        self.scales_checkbox = aw.CheckBox(self.frame_practice_info, "Scales", obj=self, command = lambda: self.show_scales_practiced(self.user_input_fields, self.frame_date_time))
+        self.scales_checkbox.grid(row=2, column=2)
+        self.scales_practiced_label = aw.Label(self.frame_practice_info, "Scales Practiced:")
 
-        self.sight_reading_label = aw.Label(self.frame_form, "Sight Reading:")
-        self.sight_reading_label.grid(row=4, column=1)
-        self.sight_reading_checkbox = aw.CheckBox(self.frame_form, "Sight Reading", obj=self)
-        self.sight_reading_checkbox.grid(row=4, column=2)
+        self.scales_practiced_entry = aw.Entry(self.frame_practice_info, "Scales Practiced", obj=self)
 
-        self.save_button = aw.Button(self.frame_form, text="Save", command=self.save_button)
-        self.save_button.grid(row=4, column=4, pady=(30,0))
+        self.sight_reading_label = aw.Label(self.frame_practice_info, "Sight Reading:")
+        self.sight_reading_label.grid(row=3, column=1)
+        self.sight_reading_checkbox = aw.CheckBox(self.frame_practice_info, "Sight Reading", obj=self)
+        self.sight_reading_checkbox.grid(row=3, column=2)
+
+        self.save_button = aw.Button(self.frame_main_new_practice, text="Save", command=self.save_button)
+        self.save_button.grid(row=3, column=0, pady=(15,0), padx=(0,50))
 
     def show_scales_practiced(self, widget_list, window):
-        outcome = logic.scales_practiced_logic(widget_list)
-        if outcome == 1:
-            self.scales_practiced_label.grid(row=3, column=3)
-            self.scales_practiced_entry.grid(row=3, column=4)
+        if (widget_list["Scales"]).input.get() == 1:
+            self.scales_practiced_label.grid(row=2, column=3, padx=(15,0))
+            self.scales_practiced_entry.grid(row=2, column=4)
 
-        if outcome == 0:
+        if (widget_list["Scales"]).input.get() == 0:
             self.scales_practiced_label.grid_remove()
             self.scales_practiced_entry.grid_remove()
             self.scales_practiced_entry.input.set("")
@@ -229,15 +254,19 @@ class NewPracticePageUI:
     def save_button(self):
         logic.save_new_practice_data(self.user_input_fields)
         self.clear_input_fields()
-        self.save_confirmation(self.frame_form)
+        self.save_confirmation(self.frame_practice_info)
 
     def clear_input_fields(self):
         for widget in self.user_input_fields.values():
-            if widget.type == "entry":
+            if widget.name == "Date":
+                self.date_entry.input.set(logic.calculate_date())
+            if widget.name == "Time":
+                self.practice_time_entry.input.set("00:00:00")
+            if widget.type == "entry" and widget.name != "Date" and widget.name != "Time":
                 widget.input.set("")
             if widget.type == "checkbox":
                 widget.input.set(0)
-                self.show_scales_practiced(self.user_input_fields, self.frame_form)
+                self.show_scales_practiced(self.user_input_fields, self.frame_date_time)
 
     def close_pop_up(self,pop_up):
         pop_up.destroy()
@@ -248,6 +277,7 @@ class NewPracticePageUI:
                 widget.checkbox.configure(state="normal")
 
     def save_confirmation(self, window):
+        # Pop-up frame
         self.frame_save_confirmation = ctk.CTkFrame(
             window,
             width=277,
@@ -259,8 +289,9 @@ class NewPracticePageUI:
             corner_radius=18
         )
         self.frame_save_confirmation.grid_propagate(False)
-        self.frame_save_confirmation.grid(row=2, column=2, columnspan=2, rowspan=2)
+        self.frame_save_confirmation.grid(row=1, column=2, columnspan=2, rowspan=2)
 
+        # Pop-up text and button
         aw.Label(
             self.frame_save_confirmation,
             text="Practice saved!"
@@ -271,15 +302,12 @@ class NewPracticePageUI:
             command=lambda: self.close_pop_up(self.frame_save_confirmation)
         ).grid(row=1, column=0, padx=(0,27), pady=(15,0))
 
+        # Set input fields to read-only
         for widget in self.user_input_fields.values():
             if widget.type == "entry":
                 widget.entry.configure(state="disabled")
             if widget.type == "checkbox":
                 widget.checkbox.configure(state="disabled")
-
-
-
-
 
     def grid(self, row, column):
 
@@ -339,5 +367,6 @@ class PastPracticesPageUI:
         self.frame_main_past_practices.lift()
 
 ui = AppUI(root)
+
 
 root.mainloop()
