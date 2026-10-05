@@ -131,8 +131,9 @@ class SideBarUI:
 
 class NewPracticePageUI:
     def __init__(self, window):
-        ## Dictionary which contains all input fields (used for saving data etc.)
-        self.user_input_fields = {}
+        ## Dictionary which contain widgets for later reference
+        self.user_input_fields = {}        # Entry and checkbox fields
+        self.button_fields = {}            # Buttons
 
         ## Variable for confirmation pop-up
         self.frame_save_confirmation = None
@@ -183,17 +184,18 @@ class NewPracticePageUI:
 
         self.practice_time_label = aw.Label(self.frame_date_time, "Practice Time:")
         self.practice_time_label.grid(row=1, column=3, padx=5)
-        self.practice_time_entry = aw.Entry(self.frame_date_time, "Time", width=90, obj=self, state="disabled")
+        self.practice_time_entry = aw.Entry(self.frame_date_time, "Time", width=95, obj=self)
+        self.practice_time_entry.read_only()
         self.practice_time_entry.input.set("00:00:00")
         self.practice_time_entry.grid(row=1, column=4, padx=5)
 
-        self.stop_button = aw.Button(self.frame_date_time, "Stop", width=60, command=lambda: logic.stop_stopwatch(self.practice_time_entry, self.start_button))
+        self.stop_button = aw.Button(self.frame_date_time, text="Stop", name="Timer stop", obj=self, width=60, button_type="Timer button", command=lambda: logic.stop_stopwatch(self.practice_time_entry, self.start_button))
         self.stop_button.grid(row=1, column=5, padx=5)
-        self.start_button = aw.Button(self.frame_date_time, "Start", width=60, command=lambda: logic.start_stopwatch(self.practice_time_entry.input, self.practice_time_entry, self.stop_button))
+        self.start_button = aw.Button(self.frame_date_time, text="Start", name="Timer start", obj=self, width=60, button_type="Timer button", command=lambda: logic.start_stopwatch(self.practice_time_entry.input, self.practice_time_entry, self.stop_button))
         self.start_button.grid(row=1, column=5, padx=5)
-        self.reset_button = aw.Button(self.frame_date_time, "Reset", width=60, command=lambda: logic.reset_stopwatch(self.practice_time_entry.input,self.start_button))
+        self.reset_button = aw.Button(self.frame_date_time, text="Reset", name="Timer reset", obj=self,width=60, button_type="Timer button", command=lambda: logic.reset_stopwatch(self.practice_time_entry.input,self.start_button))
         self.reset_button.grid(row=1, column=6, padx=5)
-        self.edit_button = aw.Button(self.frame_date_time, "Edit", width=60, command = lambda: logic.edit_stopwatch(self.practice_time_entry, self.start_button))
+        self.edit_button = aw.Button(self.frame_date_time, text="Edit", name="Timer edit", obj=self, width=60, button_type="Timer button", command = lambda: logic.edit_stopwatch(self.practice_time_entry, self.start_button))
         self.edit_button.grid(row=1, column=7, padx=5)
 
         # Practice info frame
@@ -237,7 +239,7 @@ class NewPracticePageUI:
         self.sight_reading_checkbox = aw.CheckBox(self.frame_practice_info, "Sight Reading", obj=self)
         self.sight_reading_checkbox.grid(row=3, column=2)
 
-        self.save_button = aw.Button(self.frame_main_new_practice, text="Save", command=self.save_button)
+        self.save_button = aw.Button(self.frame_main_new_practice, text="Save", name="Save", obj=self, button_type="Save button", command=self.save_button)
         self.save_button.grid(row=3, column=0, pady=(15,0), padx=(0,50))
 
     def show_scales_practiced(self, widget_list, window):
@@ -261,7 +263,7 @@ class NewPracticePageUI:
             if widget.name == "Date":
                 self.date_entry.input.set(logic.calculate_date())
             if widget.name == "Time":
-                self.practice_time_entry.input.set("00:00:00")
+                logic.reset_stopwatch(self.practice_time_entry.input,self.start_button)
             if widget.type == "entry" and widget.name != "Date" and widget.name != "Time":
                 widget.input.set("")
             if widget.type == "checkbox":
@@ -271,10 +273,13 @@ class NewPracticePageUI:
     def close_pop_up(self,pop_up):
         pop_up.destroy()
         for widget in self.user_input_fields.values():
-            if widget.type == "entry":
-                widget.entry.configure(state="normal")
-            if widget.type == "checkbox":
-                widget.checkbox.configure(state="normal")
+            if widget.name == "Time":
+                pass
+            elif widget.type == "entry" or widget.type == "checkbox":
+                widget.edit_state()
+        for widget in self.button_fields.values():
+            if widget.button_type == "Timer button" or widget.button_type == "Save button":
+                widget.edit_state()
 
     def save_confirmation(self, window):
         # Pop-up frame
@@ -298,16 +303,21 @@ class NewPracticePageUI:
         ).grid(row=0, column=0, padx=(72,0), pady=(30,0))
         aw.Button(
             self.frame_save_confirmation,
+            name="Pop up close",
             text="Close",
+            obj=self,
+            button_type="Close button",
             command=lambda: self.close_pop_up(self.frame_save_confirmation)
         ).grid(row=1, column=0, padx=(0,27), pady=(15,0))
 
         # Set input fields to read-only
         for widget in self.user_input_fields.values():
-            if widget.type == "entry":
-                widget.entry.configure(state="disabled")
-            if widget.type == "checkbox":
-                widget.checkbox.configure(state="disabled")
+            if widget.type == "entry" or widget.type == "checkbox":
+                widget.read_only()
+
+        for widget in self.button_fields.values():
+            if widget.button_type == "Timer button" or widget.button_type == "Save button":
+                widget.read_only()
 
     def grid(self, row, column):
 
@@ -367,6 +377,5 @@ class PastPracticesPageUI:
         self.frame_main_past_practices.lift()
 
 ui = AppUI(root)
-
 
 root.mainloop()

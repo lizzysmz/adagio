@@ -51,13 +51,13 @@ def start_stopwatch(time_entry_input, time_entry_widget, stop_button):
     running=True
     stopwatch(time_entry_input, time_entry_widget)
     stop_button.lift()
-    time_entry_widget.configure(state="disabled")
+    time_entry_widget.read_only()
 
 def stop_stopwatch(time_entry_widget, start_widget):
     global running
     running = False
     start_widget.lift()
-    time_entry_widget.configure(state="disabled")
+    time_entry_widget.read_only()
 
 def reset_stopwatch(time_entry_input, start_widget):
     global running
@@ -71,4 +71,4 @@ def edit_stopwatch(time_entry_widget, start_widget):
     global running
     running = False
     start_widget.lift()
-    time_entry_widget.configure(state="normal")
+    time_entry_widget.edit_state()

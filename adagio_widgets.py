@@ -24,6 +24,12 @@ class CheckBox:
     def grid(self, row, column, padx=(75,0), pady=(15,15), sticky="w"):
         self.checkbox.grid(row=row, column=column, padx=padx, pady=pady, sticky=sticky)
 
+    def read_only(self):
+        self.checkbox.configure(state="disabled", fg_color="#F7F7F7")
+
+    def edit_state(self):
+        self.checkbox.configure(state="normal", fg_color="#d3d9d0")
+
 class Entry:
     def __init__(self, window, name, obj, state="normal",width=170):
         obj.user_input_fields[name]=self
@@ -35,9 +41,10 @@ class Entry:
             textvariable=self.input,
             border_color="#E0E0E0",
             border_width=1,
-            fg_color="#F7F7F7",
+            fg_color="white",
             bg_color="white",
             font=("Courier", 15),
+            corner_radius= 10,
             width=width,
             height=35,
             state=state,
@@ -57,6 +64,13 @@ class Entry:
     def after(self, ms, func):
         self.entry.after(ms=ms, func=func)
 
+    def read_only(self):
+        self.entry.configure(state="disabled", fg_color="#F7F7F7")
+
+    def edit_state(self):
+        self.entry.configure(state="normal", fg_color="white")
+
+
 class Label:
     def __init__(self, window, text):
         self.label = ctk.CTkLabel(
@@ -73,7 +87,9 @@ class Label:
         self.label.grid_remove()
 
 class Button:
-    def __init__(self, window, text, command=None, width=75):
+    def __init__(self, window, name, obj,text, button_type, command=None, width=75):
+        obj.button_fields[name] = self
+        self.button_type = button_type
         self.button = ctk.CTkButton(
             window,
             command=command,
@@ -96,6 +112,12 @@ class Button:
 
     def configure(self,width):
         self.button.configure(width)
+
+    def read_only(self):
+        self.button.configure(state="disabled", fg_color="#F7F7F7")
+
+    def edit_state(self):
+        self.button.configure(state="normal", fg_color="white")
 
 class MenuButton:
     def __init__(self, window, text, command=None, fg_color="white"):
