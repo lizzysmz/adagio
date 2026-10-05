@@ -6,3 +6,5 @@ Piano Practice Tracker v*.py
 /build/
 /dist/
 /adagio.icns
+.DS_Store
+__pycache__/
