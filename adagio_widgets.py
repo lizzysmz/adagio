@@ -1,8 +1,8 @@
 import customtkinter as ctk
 
 class CheckBox:
-    def __init__(self, window, name, obj, state="normal", text="", command=None):
-        obj.user_input_fields[name]=self
+    def __init__(self, window, name, widget_dictionary, state="normal", text="", command=None):
+        widget_dictionary[name]=self
         self.name = name
         self.type = "checkbox"
         self.input = ctk.IntVar()
@@ -31,8 +31,8 @@ class CheckBox:
         self.checkbox.configure(state="normal", fg_color="#d3d9d0")
 
 class Entry:
-    def __init__(self, window, name, obj, state="normal",width=170):
-        obj.user_input_fields[name]=self
+    def __init__(self, window, name, widget_dictionary, state="normal",width=170):
+        widget_dictionary[name]=self
         self.name = name
         self.type = "entry"
         self.input = ctk.StringVar()
@@ -86,8 +86,8 @@ class Label:
         self.label.grid_remove()
 
 class Button:
-    def __init__(self, window, name, obj,text, button_type, command=None, width=75):
-        obj.button_fields[name] = self
+    def __init__(self, window, name, widget_dictionary,text, button_type, command=None, width=75):
+        widget_dictionary[name] = self
         self.button_type = button_type
         self.button = ctk.CTkButton(
             window,

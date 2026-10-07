@@ -51,24 +51,24 @@ class NewPracticePageUI:
         ## Date/time UI
         self.date_label = aw.Label(self.frame_date_time, "Date:")
         self.date_label.grid(row=1, column=1, padx=5)
-        self.date_entry = aw.Entry(self.frame_date_time, "Date", obj=self, width=120)
+        self.date_entry = aw.Entry(self.frame_date_time, "Date", widget_dictionary=self.user_input_fields, width=120)
         self.date_entry.input.set(logic.calculate_date())
         self.date_entry.grid(row=1, column=2, padx=(5,30))
 
         self.practice_time_label = aw.Label(self.frame_date_time, "Practice Time:")
         self.practice_time_label.grid(row=1, column=3, padx=5)
-        self.practice_time_entry = aw.Entry(self.frame_date_time, "Time", width=95, obj=self)
+        self.practice_time_entry = aw.Entry(self.frame_date_time, "Time", width=95, widget_dictionary=self.user_input_fields)
         self.practice_time_entry.read_only()
         self.practice_time_entry.input.set("00:00:00")
         self.practice_time_entry.grid(row=1, column=4, padx=5)
 
-        self.stop_button = aw.Button(self.frame_date_time, text="Stop", name="Timer stop", obj=self, width=60, button_type="Timer button", command=lambda: logic.stop_stopwatch(self.practice_time_entry, self.start_button))
+        self.stop_button = aw.Button(self.frame_date_time, text="Stop", name="Timer stop", widget_dictionary=self.button_fields, width=60, button_type="Timer button", command=lambda: logic.stop_stopwatch(self.practice_time_entry, self.start_button))
         self.stop_button.grid(row=1, column=5, padx=5)
-        self.start_button = aw.Button(self.frame_date_time, text="Start", name="Timer start", obj=self, width=60, button_type="Timer button", command=lambda: logic.start_stopwatch(self.practice_time_entry.input, self.practice_time_entry, self.stop_button))
+        self.start_button = aw.Button(self.frame_date_time, text="Start", name="Timer start", widget_dictionary=self.button_fields, width=60, button_type="Timer button", command=lambda: logic.start_stopwatch(self.practice_time_entry.input, self.practice_time_entry, self.stop_button))
         self.start_button.grid(row=1, column=5, padx=5)
-        self.reset_button = aw.Button(self.frame_date_time, text="Reset", name="Timer reset", obj=self,width=60, button_type="Timer button", command=lambda: logic.reset_stopwatch(self.practice_time_entry.input,self.start_button))
+        self.reset_button = aw.Button(self.frame_date_time, text="Reset", name="Timer reset", widget_dictionary=self.button_fields,width=60, button_type="Timer button", command=lambda: logic.reset_stopwatch(self.practice_time_entry.input,self.start_button))
         self.reset_button.grid(row=1, column=6, padx=5)
-        self.edit_button = aw.Button(self.frame_date_time, text="Edit", name="Timer edit", obj=self, width=60, button_type="Timer button", command = lambda: logic.edit_stopwatch(self.practice_time_entry, self.start_button))
+        self.edit_button = aw.Button(self.frame_date_time, text="Edit", name="Timer edit", widget_dictionary=self.button_fields, width=60, button_type="Timer button", command = lambda: logic.edit_stopwatch(self.practice_time_entry, self.start_button))
         self.edit_button.grid(row=1, column=7, padx=5)
 
         # Practice info frame
@@ -91,28 +91,28 @@ class NewPracticePageUI:
         # Practice form info UI
         self.composer_label = aw.Label(self.frame_practice_info, "Composer:")
         self.composer_label.grid(row=1, column=1)
-        self.composer_entry = aw.Entry(self.frame_practice_info, "Composer", obj=self)
+        self.composer_entry = aw.Entry(self.frame_practice_info, "Composer", widget_dictionary=self.user_input_fields)
         self.composer_entry.grid(row=1, column=2)
 
         self.piece_label = aw.Label(self.frame_practice_info, "Piece:")
         self.piece_label.grid(row=1, column=3)
-        self.piece_entry = aw.Entry(self.frame_practice_info, "Piece", obj=self)
+        self.piece_entry = aw.Entry(self.frame_practice_info, "Piece", widget_dictionary=self.user_input_fields)
         self.piece_entry.grid(row=1, column=4)
 
         self.scales_label = aw.Label(self.frame_practice_info, "Scales:")
         self.scales_label.grid(row=2, column=1)
-        self.scales_checkbox = aw.CheckBox(self.frame_practice_info, "Scales", obj=self, command = lambda: self.show_scales_practiced(self.user_input_fields, self.frame_date_time))
+        self.scales_checkbox = aw.CheckBox(self.frame_practice_info, "Scales", widget_dictionary=self.user_input_fields, command = lambda: self.show_scales_practiced(self.user_input_fields, self.frame_date_time))
         self.scales_checkbox.grid(row=2, column=2)
         self.scales_practiced_label = aw.Label(self.frame_practice_info, "Scales Practiced:")
 
-        self.scales_practiced_entry = aw.Entry(self.frame_practice_info, "Scales Practiced", obj=self)
+        self.scales_practiced_entry = aw.Entry(self.frame_practice_info, "Scales Practiced", widget_dictionary=self.user_input_fields)
 
         self.sight_reading_label = aw.Label(self.frame_practice_info, "Sight Reading:")
         self.sight_reading_label.grid(row=3, column=1)
-        self.sight_reading_checkbox = aw.CheckBox(self.frame_practice_info, "Sight Reading", obj=self)
+        self.sight_reading_checkbox = aw.CheckBox(self.frame_practice_info, "Sight Reading", widget_dictionary=self.user_input_fields)
         self.sight_reading_checkbox.grid(row=3, column=2)
 
-        self.save_button = aw.Button(self.frame_main_new_practice, text="Save", name="Save", obj=self, button_type="Save button", command=self.save_button)
+        self.save_button = aw.Button(self.frame_main_new_practice, text="Save", name="Save", widget_dictionary=self.button_fields, button_type="Save button", command=self.save_button)
         self.save_button.grid(row=3, column=0, pady=(15,0), padx=(0,50))
 
     def show_scales_practiced(self, widget_list, window):
@@ -178,7 +178,7 @@ class NewPracticePageUI:
             self.frame_save_confirmation,
             name="Pop up close",
             text="Close",
-            obj=self,
+            widget_dictionary=self.button_fields,
             button_type="Close button",
             command=lambda: self.close_pop_up(self.frame_save_confirmation)
         ).grid(row=1, column=0, padx=(0,27), pady=(15,0))

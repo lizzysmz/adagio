@@ -36,6 +36,7 @@ def calculate_date():
     return today.strftime("%d%/%m/%Y")
 
 
+# Stopwatch
 running = False
 counter = -3600
 
@@ -46,7 +47,6 @@ def stopwatch(time_entry_input, time_entry_widget):
         time_entry_input.set(x.strftime("%H:%M:%S"))
         counter += 1
         time_entry_widget.after(1000, lambda: stopwatch(time_entry_input, time_entry_widget))
-
 
 def start_stopwatch(time_entry_input, time_entry_widget, stop_button):
     global running

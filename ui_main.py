@@ -1,9 +1,9 @@
 import customtkinter as ctk
 import adagio_widgets as aw
-import home_page_ui as h
-import my_repertoire_page_ui as myr
-import new_practice_page_ui as np
-import past_practice_page_ui as pp
+import ui_home_page as h
+import ui_my_repertoire_page as myr
+import ui_new_practice_page as np
+import ui_past_practice_page as pp
 import logic
 
 root = ctk.CTk()
@@ -12,7 +12,6 @@ root.title("Adagio")
 root.geometry("1080x588")
 ctk.set_appearance_mode("light")
 root.configure(background="white")
-
 
 class AppUI:
     def __init__(self, window):

@@ -4,6 +4,10 @@ import customtkinter as ctk
 
 class MyRepertoirePageUI:
     def __init__(self, window):
+        ## Dictionary which contain widgets for later reference
+        self.user_input_fields = {}  # Entry and checkbox fields
+        self.button_fields = {}  # Buttons
+
         # Main screen frame
         self.frame_main_repertoire = ctk.CTkFrame(
             window,
