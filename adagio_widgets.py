@@ -70,13 +70,12 @@ class Entry:
     def edit_state(self):
         self.entry.configure(state="normal", fg_color="white")
 
-
 class Label:
-    def __init__(self, window, text):
+    def __init__(self, window, text, font=("Courier", 15),):
         self.label = ctk.CTkLabel(
             window,
             text=text,
-            font=("Courier", 15),
+            font=font,
             bg_color="white"
         )
 

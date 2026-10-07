@@ -47,6 +47,10 @@ class AppUI:
         # Sidebar UI
         self.side_bar=SideBarUI(self.frame_side_bar)
 
+        # My Repertoire UI
+        self.my_repertoire_page = MyRepertoirePageUI(self.frame_main)
+        self.my_repertoire_page.grid(row=0, column=0)
+
         # New Practice UI
         self.new_practice_page = NewPracticePageUI(self.frame_main)
         self.new_practice_page.grid(row=0, column=0)
@@ -64,6 +68,16 @@ class AppUI:
         if self.current_page == "Home":
             self.home_page.lift()
             self.side_bar.home_button.configure(fg_color="#e4ebe1")
+            self.side_bar.my_repertoire_button.configure(fg_color="white")
+            self.side_bar.new_practice_button.configure(fg_color="white")
+            self.side_bar.past_practices_button.configure(fg_color="white")
+            # Removes save confirmation pop-up if different page is selected
+            if self.new_practice_page.frame_save_confirmation is not None:
+                self.new_practice_page.close_pop_up(self.new_practice_page.frame_save_confirmation)
+        if self.current_page == "My Repertoire":
+            self.my_repertoire_page.lift()
+            self.side_bar.home_button.configure(fg_color="white")
+            self.side_bar.my_repertoire_button.configure(fg_color="#e4ebe1")
             self.side_bar.new_practice_button.configure(fg_color="white")
             self.side_bar.past_practices_button.configure(fg_color="white")
             # Removes save confirmation pop-up if different page is selected
@@ -72,11 +86,13 @@ class AppUI:
         if self.current_page == "New Practice":
             self.new_practice_page.lift()
             self.side_bar.home_button.configure(fg_color="white")
+            self.side_bar.my_repertoire_button.configure(fg_color="white")
             self.side_bar.new_practice_button.configure(fg_color="#e4ebe1")
             self.side_bar.past_practices_button.configure(fg_color="white")
         if self.current_page == "Past Practices":
             self.past_practices_page.lift()
             self.side_bar.home_button.configure(fg_color="white")
+            self.side_bar.my_repertoire_button.configure(fg_color="white")
             self.side_bar.new_practice_button.configure(fg_color="white")
             self.side_bar.past_practices_button.configure(fg_color="#e4ebe1")
             # Removes save confirmation pop-up if different page is selected
@@ -116,18 +132,55 @@ class SideBarUI:
             command=lambda: ui.change_main_page("Home")
         )
         self.home_button.grid(row=2, column=0)
+
+        self.my_repertoire_button = aw.MenuButton(
+            self.frame_side_menu,
+            "My Repertoire",
+            command=lambda: ui.change_main_page("My Repertoire")
+        )
+        self.my_repertoire_button.grid(row=3, column=0)
+
         self.new_practice_button = aw.MenuButton(
             self.frame_side_menu,
             "New Practice",
             command=lambda: ui.change_main_page("New Practice")
         )
-        self.new_practice_button.grid(row=3, column=0)
+        self.new_practice_button.grid(row=4, column=0)
+
         self.past_practices_button = aw.MenuButton(
             self.frame_side_menu,
             "Past Practices",
             command=lambda: ui.change_main_page("Past Practices")
         )
-        self.past_practices_button.grid(row=4, column=0)
+        self.past_practices_button.grid(row=5, column=0)
+
+class MyRepertoirePageUI:
+    def __init__(self, window):
+        # Main screen frame
+        self.frame_main_repertoire = ctk.CTkFrame(
+            window,
+            width=850,
+            height=588,
+            fg_color="white",
+            bg_color="white",
+            corner_radius=0
+        )
+        self.frame_main_repertoire.grid_propagate(False)
+
+        # Page title
+        self.page_title_label = ctk.CTkLabel(self.frame_main_repertoire, text="My Repertoire",
+                                             font=("Courier", 20, "bold"), bg_color="white")
+        self.page_title_label.grid(row=0, column=0, padx=(65,0), pady=(50, 10), sticky="w")
+
+        # Page sub-title
+        self.sub_title_label = aw.Label(self.frame_main_repertoire,text="Active Repertoire", font=("Courier", 16.5, "bold"))
+        self.sub_title_label.grid(row=1, column=0, padx=75, sticky="w")
+
+    def grid(self, row, column):
+        self.frame_main_repertoire.grid(row=row, column=column)
+
+    def lift(self):
+        self.frame_main_repertoire.lift()
 
 class NewPracticePageUI:
     def __init__(self, window):
