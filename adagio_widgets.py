@@ -71,12 +71,12 @@ class Entry:
         self.entry.configure(state="normal", fg_color="white")
 
 class Label:
-    def __init__(self, window, text, font=("Courier", 15),):
+    def __init__(self, window, text, font=("Courier", 15),bg_color="white"):
         self.label = ctk.CTkLabel(
             window,
             text=text,
             font=font,
-            bg_color="white"
+            bg_color=bg_color
         )
 
     def grid(self, row, column, padx=(15,15), pady=(15, 15), sticky="w"):
