@@ -1,5 +1,3 @@
-from tkinter import StringVar
-
 import customtkinter as ctk
 
 class CheckBox:
@@ -142,8 +140,8 @@ class MenuButton:
         self.button.configure(fg_color=fg_color)
 
 class TableRow:
-    def __init__(self, window, widget_dictionary, name, width=500, height=35, ):
-        widget_dictionary[name]=self
+    def __init__(self, window, row_dictionary, widget_dictionary, name, width=500, height=40, ):
+        row_dictionary[name]=self
         self.name=name
         self.row=ctk.CTkFrame(
             window,
@@ -157,15 +155,14 @@ class TableRow:
         self.row.columnconfigure(1, minsize=300, weight=1)
 
         # Row entry fields
-        self.composer_entry = Entry(self.row, name="composer_entry", widget_dictionary=widget_dictionary)
+        self.composer_entry = Entry(self.row,"composer_entry", widget_dictionary=widget_dictionary)
         self.composer_entry.entry.configure(height=30, width=170, font=("Courier", 14))
-        self.piece_entry = Entry(self.row, name="piece_entry", widget_dictionary=widget_dictionary)
+        self.piece_entry = Entry(self.row, "piece_entry", widget_dictionary=widget_dictionary)
         self.piece_entry.entry.configure(height=30, width=290, font=("Courier", 14))
 
         # Row labels
-        self.composer_label = Label(self.row, text=self.composer_entry.input.get())
-        self.piece_label = Label(self.row, text=self.composer_entry.input.get())
-
+        self.composer_label = Label(self.row, text="", font=("Courier", 14))
+        self.piece_label = Label(self.row, text="", font=("Courier", 14))
 
     def grid_entry(self, row, padx=(5,0), pady=10, sticky="w"):
         self.composer_entry.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
@@ -175,7 +172,7 @@ class TableRow:
         self.composer_entry.grid_remove()
         self.piece_entry.grid_remove()
 
-    def grid_labels(self, row, padx=(15, 0), pady=5, sticky="w"):
+    def grid_labels(self, row, padx=(16, 0), pady=9, sticky="w"):
         self.composer_label.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
         self.piece_label.grid(row=row, column=1, padx=padx, pady=pady, sticky=sticky)
 

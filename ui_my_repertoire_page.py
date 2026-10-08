@@ -55,8 +55,6 @@ class MyRepertoirePageUI:
         aw.Label(self.header_row, text="Composer", bg_color="#F7F7F7").grid(row=0, column=0, padx=15, pady=3)
         aw.Label(self.header_row, text="Piece", bg_color="#F7F7F7").grid(row=0, column=1, padx=15, pady=3)
 
-
-
         # Button frame
         self.frame_buttons = ctk.CTkFrame(self.frame_main, fg_color="white")
         self.frame_buttons.grid(row=3, column=0, sticky="e")
@@ -67,7 +65,8 @@ class MyRepertoirePageUI:
             name="Save button",
             widget_dictionary=self.button_fields,
             text="Save",
-            button_type="Table button"
+            button_type="Table button",
+            command=self.save_button_command
         )
         self.save_button.grid(row=0, column=0, sticky="e", padx=(0, 65), pady=(15, 0))
 
@@ -107,19 +106,25 @@ class MyRepertoirePageUI:
         # Reviews repertoire dictionary (load data) to create TableRow objects of existing repertoire
 
     def add_button_command(self):
-        self.test_row = aw.TableRow(self.repertoire_table, name="Table Row", widget_dictionary=self.row_objects)
-        self.test_row.edit_state(row=self.row_number)
+        self.row = aw.TableRow(self.repertoire_table, name="Row " + str(self.row_number), row_dictionary=self.row_objects, widget_dictionary=self.user_input_fields)
+        self.row.edit_state(row=self.row_number)
         self.row_number += 1
 
         self.close_button.lift()
         self.save_button.lift()
 
 
-        # Create new TableRow object
-        # Call on 'edit' method of TableRow object
-            # Change label to entry
-            # Reviews repertoire dictionary to populate entry fields with any pre-populated values
-        # Lift 'Close' (add row) and 'Save' buttons over 'Edit' and '+ Add' buttons
+    def save_button_command(self):
+        for row in self.row_objects.values():
+            if row.name == "Row " + str(self.row_number-1):
+                row.grid_remove_entry()
+                row.composer_label.label.configure(text=row.composer_entry.input.get())
+                row.piece_label.label.configure(text=row.piece_entry.input.get())
+                row.grid_labels(row=self.row_number)
+
+        self.edit_button.lift()
+        self.add_button.lift()
+
 
     def edit_button_command(self):
         pass
@@ -140,17 +145,6 @@ class MyRepertoirePageUI:
             # Change entry to label
             # Doesn't save changes to values
             # Reviews repertoire dictionary to display labels
-        # Lift 'Edit' and '+ Add' buttons
-
-    def save_button(self):
-        pass
-        # Go through entry widgets, if there is data then save in repertoire dictionary
-        # Dumps data
-        # Calls on 'read-only' method on all existing TableRow objects
-            # Change entry to label
-            # Doesn't save changes to values
-            # Reviews repertoire dictionary to display labels
-            # If any TableRows have no input, delete row
         # Lift 'Edit' and '+ Add' buttons
 
     def grid(self, row, column):
