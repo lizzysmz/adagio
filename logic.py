@@ -19,7 +19,7 @@ class CurrentPageStatus:
         return self.current_page
 
 
-# Saving data
+# Saving new practice data
 def save_new_practice_data(widget_list):
     new_practice_dict = {}
     for widget in widget_list.values():

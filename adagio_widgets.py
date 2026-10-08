@@ -1,3 +1,5 @@
+from tkinter import StringVar
+
 import customtkinter as ctk
 
 class CheckBox:
@@ -48,7 +50,7 @@ class Entry:
             width=width,
             height=35,
             state=state,
-            placeholder_text=self.input.get(),
+            placeholder_text= self.input.get(),
             placeholder_text_color="black"
         )
 
@@ -138,5 +140,56 @@ class MenuButton:
 
     def configure(self, fg_color):
         self.button.configure(fg_color=fg_color)
+
+class TableRow:
+    def __init__(self, window, widget_dictionary, name, width=500, height=35, ):
+        widget_dictionary[name]=self
+        self.name=name
+        self.row=ctk.CTkFrame(
+            window,
+            width=width,
+            height=height,
+            fg_color="white"
+    )
+
+        self.row.propagate(False)
+        self.row.columnconfigure(0, minsize=200, weight=1)
+        self.row.columnconfigure(1, minsize=300, weight=1)
+
+        # Row entry fields
+        self.composer_entry = Entry(self.row, name="composer_entry", widget_dictionary=widget_dictionary)
+        self.composer_entry.entry.configure(height=30, width=170, font=("Courier", 14))
+        self.piece_entry = Entry(self.row, name="piece_entry", widget_dictionary=widget_dictionary)
+        self.piece_entry.entry.configure(height=30, width=290, font=("Courier", 14))
+
+        # Row labels
+        self.composer_label = Label(self.row, text=self.composer_entry.input.get())
+        self.piece_label = Label(self.row, text=self.composer_entry.input.get())
+
+
+    def grid_entry(self, row, padx=(5,0), pady=10, sticky="w"):
+        self.composer_entry.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
+        self.piece_entry.grid(row=row, column=1, padx=padx, pady=pady, sticky=sticky)
+
+    def grid_remove_entry(self):
+        self.composer_entry.grid_remove()
+        self.piece_entry.grid_remove()
+
+    def grid_labels(self, row, padx=(15, 0), pady=5, sticky="w"):
+        self.composer_label.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
+        self.piece_label.grid(row=row, column=1, padx=padx, pady=pady, sticky=sticky)
+
+    def grid_remove_labels(self):
+        self.composer_label.grid_remove()
+        self.piece_label.grid_remove()
+
+    def edit_state(self, row, column=0, padx=0, pady=0):
+        self.row.grid(row=row, column=column, padx=padx, pady=pady, columnspan=2)
+        self.grid_entry(row)
+
+    def read_only(self, row, column=0, padx=0, pady=0):
+        self.row.grid(row=row, column=column, padx=padx, pady=pady, columnspan=2)
+        self.grid_labels(row)
+
 
 
