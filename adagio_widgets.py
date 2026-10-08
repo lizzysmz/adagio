@@ -156,15 +156,15 @@ class TableRow:
 
         # Row entry fields
         self.composer_entry = Entry(self.row,"composer_entry", widget_dictionary=widget_dictionary)
-        self.composer_entry.entry.configure(height=30, width=170, font=("Courier", 14))
+        self.composer_entry.entry.configure(height=30, width=170)
         self.piece_entry = Entry(self.row, "piece_entry", widget_dictionary=widget_dictionary)
-        self.piece_entry.entry.configure(height=30, width=290, font=("Courier", 14))
+        self.piece_entry.entry.configure(height=30, width=290)
 
         # Row labels
-        self.composer_label = Label(self.row, text="", font=("Courier", 14))
-        self.piece_label = Label(self.row, text="", font=("Courier", 14))
+        self.composer_label = Label(self.row, text="")
+        self.piece_label = Label(self.row, text="")
 
-    def grid_entry(self, row, padx=(5,0), pady=10, sticky="w"):
+    def grid_entry(self, row, padx=(8,0), pady=(10,6), sticky="w"):
         self.composer_entry.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
         self.piece_entry.grid(row=row, column=1, padx=padx, pady=pady, sticky=sticky)
 
@@ -172,7 +172,7 @@ class TableRow:
         self.composer_entry.grid_remove()
         self.piece_entry.grid_remove()
 
-    def grid_labels(self, row, padx=(16, 0), pady=9, sticky="w"):
+    def grid_labels(self, row, padx=(19, 0), pady=9, sticky="w"):
         self.composer_label.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
         self.piece_label.grid(row=row, column=1, padx=padx, pady=pady, sticky=sticky)
 
