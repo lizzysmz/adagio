@@ -97,7 +97,8 @@ class MyRepertoirePageUI:
             name="Edit button",
             widget_dictionary=self.button_fields,
             text="Edit",
-            button_type="Table button"
+            button_type="Table button",
+            command=lambda: self.edit_button_command(window)
         )
         self.edit_button.grid(row=0, column=0, sticky="e", padx=(0, 150), pady=(15, 0))
 
@@ -106,32 +107,37 @@ class MyRepertoirePageUI:
         # Reviews repertoire dictionary (load data) to create TableRow objects of existing repertoire
 
     def add_button_command(self):
-        self.row = aw.TableRow(self.repertoire_table, name="Row " + str(self.row_number), row_dictionary=self.row_objects, widget_dictionary=self.user_input_fields)
+        self.row = aw.TableRow(self.repertoire_table, name="Row " + str(self.row_number), row_number=self.row_number, row_dictionary=self.row_objects, widget_dictionary=self.user_input_fields)
         self.row.edit_state(row=self.row_number)
         self.row_number += 1
 
         self.close_button.lift()
         self.save_button.lift()
 
-
     def save_button_command(self):
         for row in self.row_objects.values():
-            if row.name == "Row " + str(self.row_number-1):
+            if row.name == "Row " + str(row.row_number):
                 row.grid_remove_entry()
                 row.composer_label.label.configure(text=row.composer_entry.input.get())
                 row.piece_label.label.configure(text=row.piece_entry.input.get())
-                row.grid_labels(row=self.row_number)
+                row.grid_labels(row=row.row_number)
+
 
         self.edit_button.lift()
         self.add_button.lift()
 
 
-    def edit_button_command(self):
-        pass
-        # Calls 'edit' method on all existing TableRow objects
-            # Change label to entry
-            # Reviews repertoire dictionary to populate entry fields with any pre-populated values
-        # Lift 'Close' (edit table) and 'Save' buttons over 'Edit' and '+ Add' buttons
+    def edit_button_command(self, window):
+        for row in self.row_objects.values():
+            row.composer_entry.lift()
+            row.piece_entry.lift()
+            row.composer_entry.configure(placeholder_text="")
+            row.piece_entry.configure(placeholder_text="")
+            row.grid_entry(row=row.row_number)
+
+        self.close_button.lift()
+        self.save_button.lift()
+        window.update_idletasks()
 
     def close_add_row_button_command(self):
         pass

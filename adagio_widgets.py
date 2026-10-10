@@ -58,8 +58,11 @@ class Entry:
     def grid_remove(self):
         self.entry.grid_remove()
 
-    def configure(self, state="normal"):
-        self.entry.configure(state=state)
+    def configure(self, placeholder_text, state="normal"):
+        self.entry.configure(state=state, placeholder_text=placeholder_text)
+
+    def lift(self):
+        self.entry.lift()
 
     def after(self, ms, func):
         self.entry.after(ms=ms, func=func)
@@ -140,8 +143,9 @@ class MenuButton:
         self.button.configure(fg_color=fg_color)
 
 class TableRow:
-    def __init__(self, window, row_dictionary, widget_dictionary, name, width=500, height=40, ):
+    def __init__(self, window, row_dictionary, row_number, widget_dictionary, name, width=500, height=40, ):
         row_dictionary[name]=self
+        self.row_number=row_number
         self.name=name
         self.row=ctk.CTkFrame(
             window,
@@ -153,12 +157,13 @@ class TableRow:
         self.row.propagate(False)
         self.row.columnconfigure(0, minsize=200, weight=1)
         self.row.columnconfigure(1, minsize=300, weight=1)
+        self.row.rowconfigure(self.row_number, minsize=50,weight=1)
 
         # Row entry fields
         self.composer_entry = Entry(self.row,"composer_entry", widget_dictionary=widget_dictionary)
-        self.composer_entry.entry.configure(height=30, width=170)
+        self.composer_entry.entry.configure(height=30, width=165)
         self.piece_entry = Entry(self.row, "piece_entry", widget_dictionary=widget_dictionary)
-        self.piece_entry.entry.configure(height=30, width=290)
+        self.piece_entry.entry.configure(height=30, width=285)
 
         # Row labels
         self.composer_label = Label(self.row, text="")

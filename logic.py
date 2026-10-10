@@ -74,3 +74,8 @@ def edit_stopwatch(time_entry_widget, start_widget):
     running = False
     start_widget.lift()
     time_entry_widget.edit_state()
+
+
+## My Repertoire page: edit state
+def mr_edit_state():
+    pass
