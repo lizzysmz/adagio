@@ -77,5 +77,13 @@ def edit_stopwatch(time_entry_widget, start_widget):
 
 
 ## My Repertoire page: edit state
-def mr_edit_state():
-    pass
+def mr_edit_state(self, button):
+    if button == "Save":
+        self.page_state="Read only"
+    if button == "Edit":
+        self.page_state="Edit all"
+    if button == "Add":
+        self.page_state="Edit current row"
+    if button == "Close":
+        self.page_state="Read only"
+    return self.page_state

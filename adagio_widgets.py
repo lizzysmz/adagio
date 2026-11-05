@@ -75,6 +75,7 @@ class Entry:
 
 class Label:
     def __init__(self, window, text, font=("Courier", 15),bg_color="white"):
+        self.text = text
         self.label = ctk.CTkLabel(
             window,
             text=text,

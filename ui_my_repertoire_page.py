@@ -1,5 +1,9 @@
 import adagio_widgets as aw
 import customtkinter as ctk
+
+import logic
+
+
 # import logic
 
 class MyRepertoirePageUI:
@@ -8,6 +12,7 @@ class MyRepertoirePageUI:
         self.user_input_fields = {}  # Entry and checkbox fields
         self.button_fields = {}  # Buttons
         self.row_objects = {} # Rows in table
+        self.page_state = "Read only"
 
         ## Row counter
         self.row_number = 1
@@ -66,16 +71,18 @@ class MyRepertoirePageUI:
             widget_dictionary=self.button_fields,
             text="Save",
             button_type="Table button",
-            command=self.save_button_command
+            command= lambda: self.save_button_command(button="Save")
         )
         self.save_button.grid(row=0, column=0, sticky="e", padx=(0, 65), pady=(15, 0))
 
+        # Close button
         self.close_button = aw.Button(
             self.frame_buttons,
             name="Close button",
             widget_dictionary=self.button_fields,
             text="Close",
-            button_type="Table button"
+            button_type="Table button",
+            command=lambda: self.close_button_command(button="Close")
         )
         self.close_button.grid(row=0, column=0, sticky="e", padx=(0, 150), pady=(15, 0))
 
@@ -87,7 +94,7 @@ class MyRepertoirePageUI:
             widget_dictionary=self.button_fields,
             text="+ Add",
             button_type="Table button",
-            command=self.add_button_command
+            command= lambda: self.add_button_command(button="Add")
         )
         self.add_button.grid(row=0, column=0, sticky="e", padx=(0,65), pady=(15,0))
 
@@ -98,7 +105,7 @@ class MyRepertoirePageUI:
             widget_dictionary=self.button_fields,
             text="Edit",
             button_type="Table button",
-            command=lambda: self.edit_button_command(window)
+            command=lambda: self.edit_button_command(window, "Edit")
         )
         self.edit_button.grid(row=0, column=0, sticky="e", padx=(0, 150), pady=(15, 0))
 
@@ -106,7 +113,8 @@ class MyRepertoirePageUI:
         pass
         # Reviews repertoire dictionary (load data) to create TableRow objects of existing repertoire
 
-    def add_button_command(self):
+    def add_button_command(self, button):
+        self.page_state=logic.mr_edit_state(self, button)
         self.row = aw.TableRow(self.repertoire_table, name="Row " + str(self.row_number), row_number=self.row_number, row_dictionary=self.row_objects, widget_dictionary=self.user_input_fields)
         self.row.edit_state(row=self.row_number)
         self.row_number += 1
@@ -114,20 +122,23 @@ class MyRepertoirePageUI:
         self.close_button.lift()
         self.save_button.lift()
 
-    def save_button_command(self):
+    def save_button_command(self, button):
+        self.page_state = logic.mr_edit_state(self, button)
         for row in self.row_objects.values():
             if row.name == "Row " + str(row.row_number):
                 row.grid_remove_entry()
                 row.composer_label.label.configure(text=row.composer_entry.input.get())
+                row.composer_label.text = row.composer_entry.input.get()
                 row.piece_label.label.configure(text=row.piece_entry.input.get())
+                row.piece_label.text = row.piece_entry.input.get()
                 row.grid_labels(row=row.row_number)
 
 
         self.edit_button.lift()
         self.add_button.lift()
 
-
-    def edit_button_command(self, window):
+    def edit_button_command(self, window, button):
+        self.page_state=logic.mr_edit_state(self, button)
         for row in self.row_objects.values():
             row.composer_entry.lift()
             row.piece_entry.lift()
@@ -139,19 +150,23 @@ class MyRepertoirePageUI:
         self.save_button.lift()
         window.update_idletasks()
 
-    def close_add_row_button_command(self):
-        pass
-        # Deletes new TableRow object
-        # Calls on method to move existing table rows and buttons up 1 row
-        # Lift 'Edit' and '+ Add' buttons
+    def close_button_command(self, button):
+        if self.page_state=="Edit all":
+            for row in self.row_objects.values():
+                row.composer_entry.input.set(row.composer_label.text)
+                row.piece_entry.input.set(row.piece_label.text)
+                row.grid_remove_entry()
 
-    def close_edit_table_button_command(self):
-        pass
-        # Calls on 'read-only' method on all existing TableRow objects
-            # Change entry to label
-            # Doesn't save changes to values
-            # Reviews repertoire dictionary to display labels
-        # Lift 'Edit' and '+ Add' buttons
+        if self.page_state=="Edit current row":
+            for row in self.row_objects.values():
+                if row.name == "Row " + str(self.row_number-1):
+                    self.row.row.grid_forget()
+                    self.row_number -= 1
+
+        self.page_state = logic.mr_edit_state(self, button)
+
+        self.edit_button.lift()
+        self.add_button.lift()
 
     def grid(self, row, column):
         self.frame_main.grid(row=row, column=column)
