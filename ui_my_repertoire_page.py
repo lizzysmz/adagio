@@ -27,6 +27,8 @@ class MyRepertoirePageUI:
             corner_radius=0
         )
         self.frame_main.grid_propagate(False)
+        self.frame_main.columnconfigure(0, minsize=600, weight=1)
+        self.frame_main.columnconfigure(1, minsize=200, weight=1)
 
         # Page title
         self.page_title_label = ctk.CTkLabel(self.frame_main, text="My Repertoire",
@@ -36,15 +38,20 @@ class MyRepertoirePageUI:
         # Page sub-title
         aw.Label(self.frame_main, text="Active Repertoire", font=("Courier", 16.5)).grid(row=1, column=0, padx=(75,30), sticky="w")
 
-        # Repertoire table
+        # Repertoire table frame
         self.repertoire_table= ctk.CTkFrame(
             self.frame_main,
-            width=500,
+            width=800,
             bg_color="white",
             fg_color="white"
         )
-        self.repertoire_table.grid(row=2, column=0, padx=65)
+        self.repertoire_table.grid(row=2, column=0, padx=65, columnspan=2)
+        self.repertoire_table.propagate(False)
+        self.repertoire_table.columnconfigure(0, minsize=500, weight=1)
+        self.repertoire_table.columnconfigure(1, minsize=300, weight=1)
 
+
+        # Hard coded header
         self.header_row=ctk.CTkFrame(
             self.repertoire_table,
             fg_color="#F7F7F7",
@@ -132,6 +139,7 @@ class MyRepertoirePageUI:
                 row.piece_label.label.configure(text=row.piece_entry.input.get())
                 row.piece_label.text = row.piece_entry.input.get()
                 row.grid_labels(row=row.row_number)
+                row.grid_remove_delete_button()
 
 
         self.edit_button.lift()
@@ -145,6 +153,7 @@ class MyRepertoirePageUI:
             row.composer_entry.configure(placeholder_text="")
             row.piece_entry.configure(placeholder_text="")
             row.grid_entry(row=row.row_number)
+            row.grid_delete_button(row=row.row_number)
 
         self.close_button.lift()
         self.save_button.lift()
@@ -156,12 +165,17 @@ class MyRepertoirePageUI:
                 row.composer_entry.input.set(row.composer_label.text)
                 row.piece_entry.input.set(row.piece_label.text)
                 row.grid_remove_entry()
+                row.grid_remove_delete_button()
 
         if self.page_state=="Edit current row":
             for row in self.row_objects.values():
                 if row.name == "Row " + str(self.row_number-1):
-                    self.row.row_frame.grid_forget()
-                    self.row_number -= 1
+                    row.row_frame.grid_forget()
+                    row.delete_button.grid_forget()
+            self.row_objects.pop("Row " + str(self.row_number-1))
+            self.row_number -= 1
+
+
 
         self.page_state = logic.mr_edit_state(self, button)
 
