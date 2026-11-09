@@ -148,27 +148,27 @@ class TableRow:
         row_dictionary[name]=self
         self.row_number=row_number
         self.name=name
-        self.row=ctk.CTkFrame(
+        self.row_frame=ctk.CTkFrame(
             window,
             width=width,
             height=height,
             fg_color="white"
     )
 
-        self.row.propagate(False)
-        self.row.columnconfigure(0, minsize=200, weight=1)
-        self.row.columnconfigure(1, minsize=300, weight=1)
-        self.row.rowconfigure(self.row_number, minsize=50,weight=1)
+        self.row_frame.propagate(False)
+        self.row_frame.columnconfigure(0, minsize=200, weight=1)
+        self.row_frame.columnconfigure(1, minsize=300, weight=1)
+        self.row_frame.rowconfigure(self.row_number, minsize=50, weight=1)
 
         # Row entry fields
-        self.composer_entry = Entry(self.row,"composer_entry", widget_dictionary=widget_dictionary)
+        self.composer_entry = Entry(self.row_frame, "composer_entry", widget_dictionary=widget_dictionary)
         self.composer_entry.entry.configure(height=30, width=165)
-        self.piece_entry = Entry(self.row, "piece_entry", widget_dictionary=widget_dictionary)
+        self.piece_entry = Entry(self.row_frame, "piece_entry", widget_dictionary=widget_dictionary)
         self.piece_entry.entry.configure(height=30, width=285)
 
         # Row labels
-        self.composer_label = Label(self.row, text="")
-        self.piece_label = Label(self.row, text="")
+        self.composer_label = Label(self.row_frame, text="")
+        self.piece_label = Label(self.row_frame, text="")
 
     def grid_entry(self, row, padx=(8,0), pady=(10,6), sticky="w"):
         self.composer_entry.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
@@ -187,11 +187,11 @@ class TableRow:
         self.piece_label.grid_remove()
 
     def edit_state(self, row, column=0, padx=0, pady=0):
-        self.row.grid(row=row, column=column, padx=padx, pady=pady, columnspan=2)
+        self.row_frame.grid(row=row, column=column, padx=padx, pady=pady, columnspan=2)
         self.grid_entry(row)
 
     def read_only(self, row, column=0, padx=0, pady=0):
-        self.row.grid(row=row, column=column, padx=padx, pady=pady, columnspan=2)
+        self.row_frame.grid(row=row, column=column, padx=padx, pady=pady, columnspan=2)
         self.grid_labels(row)
 
 

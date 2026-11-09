@@ -160,7 +160,7 @@ class MyRepertoirePageUI:
         if self.page_state=="Edit current row":
             for row in self.row_objects.values():
                 if row.name == "Row " + str(self.row_number-1):
-                    self.row.row.grid_forget()
+                    self.row.row_frame.grid_forget()
                     self.row_number -= 1
 
         self.page_state = logic.mr_edit_state(self, button)
