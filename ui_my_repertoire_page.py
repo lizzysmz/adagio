@@ -122,7 +122,7 @@ class MyRepertoirePageUI:
 
     def add_button_command(self, button):
         self.page_state=logic.mr_edit_state(self, button)
-        self.row = aw.TableRow(self.repertoire_table, name="Row " + str(self.row_number), row_number=self.row_number, row_dictionary=self.row_objects, widget_dictionary=self.user_input_fields)
+        self.row = aw.TableRow(self.repertoire_table, row_number=self.row_number, row_dictionary=self.row_objects, widget_dictionary=self.user_input_fields)
         self.row.edit_state(row=self.row_number)
         self.row_number += 1
 
@@ -174,8 +174,6 @@ class MyRepertoirePageUI:
                     row.delete_button.grid_forget()
             self.row_objects.pop("Row " + str(self.row_number-1))
             self.row_number -= 1
-
-
 
         self.page_state = logic.mr_edit_state(self, button)
 

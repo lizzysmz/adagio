@@ -144,17 +144,17 @@ class MenuButton:
         self.button.configure(fg_color=fg_color)
 
 class TableRow:
-    def __init__(self, window, row_dictionary, row_number, widget_dictionary, name, width=500, height=40, ):
-        row_dictionary[name]=self
+    def __init__(self, window, row_dictionary, row_number, widget_dictionary, width=500, height=40, ):
         self.row_number=row_number
-        self.name=name
+        self.name= "Row " + str(self.row_number)
+        row_dictionary[self.name] = self
 
         # Row frame
         self.row_frame=ctk.CTkFrame(
             window,
             width=width,
             height=height,
-            fg_color="white"
+            fg_color="blue"
     )
         # Row frame config
         self.row_frame.propagate(False)
@@ -173,7 +173,17 @@ class TableRow:
         self.piece_label = Label(self.row_frame, text="")
 
         # Delete button
-        self.delete_button = ctk.CTkButton(window, text="", width=25, height=25, fg_color="white", border_color="#E0E0E0", border_width=1, hover_color="#e4ebe1")
+        self.delete_button = ctk.CTkButton(
+            window,
+            command= lambda: self.delete_command(row_dictionary),
+            text="",
+            width=25,
+            height=25,
+            fg_color="white",
+            border_color="#E0E0E0",
+            border_width=1,
+            hover_color="#e4ebe1"
+        )
 
     def grid_entry(self, row, padx=(8,0), pady=(10,6), sticky="w"):
         self.composer_entry.grid(row=row, column=0, padx=padx, pady=pady, sticky=sticky)
@@ -206,3 +216,30 @@ class TableRow:
         self.row_frame.grid(row=row, column=column, padx=padx, pady=pady)
         self.grid_labels(row)
         self.grid_remove_delete_button()
+
+    def delete_command(self, row_dictionary):
+        del_row_number = self.row_number
+        row_dictionary["Deleted row"] = row_dictionary[self.name]
+        del row_dictionary[self.name]
+        self.row_frame.grid_forget()
+        self.grid_remove_delete_button()
+
+        for row in row_dictionary.values():
+            if row.row_number > del_row_number:
+                row.row_number = row.row_number - 1
+                row.name="Row " + str(row.row_number)
+                #row.grid_remove_entry()
+                #row.grid_remove_labels()
+                #row.grid_remove_delete_button()
+                #row.grid_labels(row=row.row_number)
+                #row.grid_entry(row=row.row_number)
+                #row.grid_delete_button(row=row.row_number)
+
+        row_dictionary.pop("Deleted row")
+
+        # Recreate dictionary with new keys
+        # Figure out formatting issue
+        # Change global self.row_number
+
+
+        del self
